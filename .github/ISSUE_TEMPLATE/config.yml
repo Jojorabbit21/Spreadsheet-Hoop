@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 홈페이지 · Website
+    url: https://jojorabbit21.github.io/Spreadsheet-Hoop/
+    about: 기능 소개와 브라우저별 설치 방법 · Features and how to install in each browser
+  - name: 개인정보처리방침 · Privacy policy
+    url: https://jojorabbit21.github.io/Spreadsheet-Hoop/privacy.html
+    about: 수집하는 데이터와 권한 사용 · What the extension stores and why it needs each permission

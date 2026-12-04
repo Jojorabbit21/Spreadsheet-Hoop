@@ -1,0 +1,95 @@
+name: 버그 신고 · Bug report
+description: 잘못 나오거나 동작하지 않는 것을 알려주세요. Tell us about something that looks wrong or doesn't work.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        신고해 주셔서 감사합니다. 이슈는 누구나 볼 수 있으니 이메일 같은 개인정보는 적지 마세요.
+        Thanks for the report. Issues are public, so please don't include personal information such as your email.
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 무슨 일이 있었나요? · What happened?
+      description: 무엇이 잘못됐고, 원래 어떻게 나와야 했는지 적어주세요. What went wrong, and what did you expect instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 재현 방법 · Steps to reproduce
+      description: 어떤 순서로 하면 같은 문제가 생기나요? How can we see the same problem?
+      placeholder: |
+        1. Games에서 12/3 경기 목록을 엽니다 / Open Games for Dec 3
+        2. MEM@DET 경기를 누릅니다 / Click MEM@DET
+        3. ...
+    validations:
+      required: false
+
+  - type: dropdown
+    id: sheet
+    attributes:
+      label: 어느 화면인가요? · Which sheet?
+      options:
+        - Games
+        - 경기 시트 · Game sheet (box score / play-by-play)
+        - 경기 전 · Pre-game
+        - 팀 · Team
+        - 선수 · Player
+        - Standings
+        - Settings
+        - 툴바 배지·알림 · Toolbar badge / alerts
+        - 기타 · Other
+    validations:
+      required: true
+
+  - type: input
+    id: game
+    attributes:
+      label: 경기·팀·선수 · Game, team or player
+      description: 특정 경기에서 생겼다면 날짜와 경기를 적어주세요. If it happened in a specific game, the date and matchup.
+      placeholder: 2026-12-03 MEM@DET
+
+  - type: dropdown
+    id: browser
+    attributes:
+      label: 브라우저 · Browser
+      options:
+        - Chrome
+        - Firefox
+        - Edge
+        - Whale
+        - 기타 · Other
+    validations:
+      required: true
+
+  - type: input
+    id: browser_version
+    attributes:
+      label: 브라우저 버전 · Browser version
+      description: "주소창에 chrome://version (파이어폭스는 about:support)을 입력하면 볼 수 있습니다. Find it at chrome://version (Firefox: about:support)."
+      placeholder: "142.0.7444.60"
+
+  - type: input
+    id: ext_version
+    attributes:
+      label: 확장 버전 · Extension version
+      description: 팝업 맨 아래에 나옵니다. Shown at the bottom of the popup.
+      placeholder: "1.0.0"
+
+  - type: dropdown
+    id: lang
+    attributes:
+      label: 언어 · Language
+      options:
+        - 한국어
+        - English
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: 스크린샷 · Screenshot
+      description: 있으면 끌어다 놓아 주세요. Drag and drop one here if you have it.

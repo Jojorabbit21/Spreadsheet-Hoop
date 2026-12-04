@@ -17,17 +17,46 @@
 `release/spreadsheet-hoop-<버전>.zip`이 만들어집니다 (버전은 `extension/manifest.json`에서 읽음).
 `preview.html`(개발용 미리보기)은 zip에 넣지 않습니다.
 
-## 다른 브라우저 스토어
+## 배포 범위
 
-같은 zip 하나로 모든 스토어에 올릴 수 있습니다. 매니페스트에 크롬용 `background.service_worker`와 파이어폭스용 `background.scripts`, `browser_specific_settings.gecko`가 함께 들어 있습니다.
+**크롬 웹스토어 한 곳만 운영합니다.** 엣지, 웨일, 브레이브, 오페라, 비발디는 크롬 웹스토어에서 바로 설치할 수 있어서 따로 스토어에 올리지 않습니다 (엣지는 처음 한 번 "다른 스토어의 확장 허용"을 눌러야 함). 스토어가 늘면 업데이트 업로드, 심사, 리뷰 응대, 정책 대응이 스토어 수만큼 늘기 때문입니다.
 
-| 브라우저 | 스토어 | 비용 | 메모 |
-|---|---|---|---|
-| 파이어폭스 | https://addons.mozilla.org/developers/ | 무료 | 최소 버전 140. 데이터 수집 항목은 매니페스트에 `none`으로 선언되어 있음. 제출 전 `npx web-ext lint --source-dir extension`으로 확인 |
-| 엣지 | https://partner.microsoft.com/dashboard/microsoftedge/overview | 무료 | 크롬 웹스토어 등록 문구·이미지를 그대로 사용 |
-| 웨일 | https://store.whale.naver.com/ (개발자 센터) | 무료 | 웨일은 크롬 웹스토어 확장도 설치할 수 있음 |
+파이어폭스는 Mozilla 스토어(AMO)로만 설치할 수 있어서, 사용자 요청이 생기면 그때 추가합니다. 코드는 이미 파이어폭스에서도 동작하도록 되어 있어(매니페스트에 `background.scripts`와 `browser_specific_settings.gecko`) 아래 메모대로 바로 제출할 수 있습니다.
 
-스토어가 공개되면 `site/stores.js`의 `STORES`에 각 주소를 넣으면 홈페이지 버튼이 켜집니다.
+스토어 주소가 생기면 `site/stores.js`의 `STORES`에 넣으면 홈페이지 버튼이 켜집니다 (`chrome` 하나로 크롬·엣지·웨일 버튼이 모두 켜짐).
+
+홈페이지는 지금 설치 영역에 크롬 항목만 보이고, CTA 위 브라우저 로고 줄도 숨겨 두었습니다. 다시 보이려면 `site/index.html`에서 `.browsers`와 파이어폭스·엣지·웨일 `details`의 `hidden` 속성을 지우면 됩니다. 숨긴 항목으로 가는 링크와 CTA는 자동으로 크롬 항목을 엽니다.
+
+### 나중에: Firefox 부가 기능 (AMO)
+
+- 등록: https://addons.mozilla.org/developers/ → Firefox 계정으로 로그인 → **Submit a New Add-on**
+- 비용: 무료. 심사: 자동 검사 후 공개, 이후 사람이 검토할 수 있음
+- 배포 방식: **On this site** (AMO에 공개)
+- 업로드: 같은 zip. 제출 전 확인: `npx web-ext lint --source-dir extension` (오류 0, 경고 7: 크롬 전용 `service_worker` 무시 안내 1, 이스케이프된 `innerHTML` 6)
+- 소스 코드 제출: **아니요**. 빌드·압축·난독화 단계가 없어 zip 안의 파일이 곧 소스입니다.
+- 확장 ID `spreadsheet-hoop@jor`, 최소 버전 Firefox 140, 데이터 수집 `none`은 매니페스트에 선언되어 있음
+
+| 항목 | 입력값 |
+|---|---|
+| Name | Spreadsheet Hoop (매니페스트에서 자동) |
+| Summary (250자 이내) | `NBA scores, box scores and play-by-play in a popup that looks like a spreadsheet, with a toolbar badge and alerts for your favorite team.` |
+| Description | 크롬 웹스토어 상세 설명(영어) 그대로. 한국어 등록 정보에는 한국어 설명 |
+| Categories | Games & Entertainment, Alerts & Updates |
+| Support email | 비워도 됨 |
+| Support website | https://github.com/Jojorabbit21/Spreadsheet-Hoop/issues |
+| Homepage | https://jojorabbit21.github.io/Spreadsheet-Hoop/ |
+| License | MIT License |
+| Privacy policy | **있음**: 처리방침 페이지 내용을 붙여 넣기 (https://jojorabbit21.github.io/Spreadsheet-Hoop/privacy.html) |
+| Screenshots | `docs/store/en-1-games.png` ~ `en-5-standings.png` |
+
+검토자 메모(Notes to Reviewer):
+
+```
+No build step: the files in the package are the source (also at https://github.com/Jojorabbit21/Spreadsheet-Hoop).
+The extension only reads public sports data from ESPN (site.api.espn.com, site.web.api.espn.com, sports.core.api.espn.com) and stores user settings in storage.sync.
+The innerHTML warnings are for spreadsheet tables built from ESPN data; text from ESPN is escaped with the esc() helper (popup.js, top of file) before it is inserted.
+To test: open the popup, click any game to see the box score and play-by-play, and pick a favorite team in Settings to see the toolbar badge.
+```
 
 ## Chrome 웹 스토어 등록
 

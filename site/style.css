@@ -1,3 +1,4 @@
+[hidden] { display: none !important; }
 :root {
   --green: #217346;
   --green-dark: #185c37;
@@ -195,3 +196,4 @@ table.badges td.mono { font: 13px var(--mono); color: #444; white-space: nowrap;
 .cta-note { color: #9c5700; margin: 10px 0 0; }
 .cta-note:empty { display: none; }
 .cta-note + .note { margin-top: 4px; }
+.acc-store .hint { font-size: 13px; color: #555; margin: 2px 0 0; line-height: 1.5; }

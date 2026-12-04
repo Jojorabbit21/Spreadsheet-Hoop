@@ -1,0 +1,46 @@
+name: 기능 제안 · Feature request
+description: 있으면 좋을 기능이나 개선점을 제안해 주세요. Suggest something new or an improvement.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        제안해 주셔서 감사합니다. 비슷한 제안이 이미 있는지 먼저 검색해 주세요.
+        Thanks for the idea. Please search the existing issues first in case it's already been suggested.
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: 어떤 기능인가요? · What would you like?
+      description: 원하는 기능과 어떻게 보이면 좋을지 적어주세요. Describe the feature and how it might look.
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: 왜 필요한가요? · Why?
+      description: 어떤 상황에서 쓰고 싶은지 알려주시면 우선순위를 정하는 데 도움이 됩니다. When would you use it? This helps us prioritize.
+
+  - type: dropdown
+    id: sheet
+    attributes:
+      label: 관련된 화면 · Related sheet
+      options:
+        - Games
+        - 경기 시트 · Game sheet
+        - 경기 전 · Pre-game
+        - 팀 · Team
+        - 선수 · Player
+        - Standings
+        - Settings
+        - 툴바 배지·알림 · Toolbar badge / alerts
+        - 새 화면 · A new sheet
+        - 기타 · Other
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 참고 자료 · Anything else
+      description: 스크린샷, 참고할 사이트 등이 있으면 붙여 주세요. Screenshots, mockups or references.

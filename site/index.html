@@ -47,7 +47,8 @@
           <span data-l="en">Live scores, box scores and play-by-play in a browser popup styled like a workbook. Check the game in a few seconds without leaving your tab.</span>
           <span data-l="ko">실시간 점수, 박스스코어, 플레이별 기록을 통합 문서처럼 생긴 브라우저 팝업으로 봅니다. 탭을 옮기지 않고 몇 초 만에 경기를 확인하세요.</span>
         </p>
-        <div class="browsers">
+        <!-- hidden for now: Chrome Web Store only (see docs/STORE.md, 배포 범위) -->
+        <div class="browsers" hidden>
           <a href="#install-chrome" title="Chrome"><img src="img/chrome.png" alt="Chrome"></a>
           <a href="#install-firefox" title="Firefox"><img src="img/firefox.png" alt="Firefox"></a>
           <a href="#install-edge" title="Edge"><img src="img/edge.png" alt="Edge"></a>
@@ -184,8 +185,8 @@
     <section id="install" class="paper">
       <h2><span data-l="en">Install</span><span data-l="ko">설치</span></h2>
       <p class="sub">
-        <span data-l="en">Pick your browser. Store listings are under review; until they go live, you can install from source.</span>
-        <span data-l="ko">사용하는 브라우저를 고르세요. 스토어 등록은 심사 중이며, 공개 전까지는 소스에서 직접 설치할 수 있습니다.</span>
+        <span data-l="en">Chrome, Edge and Whale all install from the Chrome Web Store. A Firefox listing is coming later.</span>
+        <span data-l="ko">크롬, 엣지, 웨일은 모두 Chrome 웹 스토어에서 설치합니다. 파이어폭스 스토어 버전은 준비 중입니다.</span>
       </p>
       <div class="accordion">
         <details class="acc" id="install-chrome" data-browser="chrome" name="install">
@@ -204,7 +205,7 @@
             </div>
           </div>
         </details>
-        <details class="acc" id="install-firefox" data-browser="firefox" name="install">
+        <details class="acc" id="install-firefox" data-browser="firefox" name="install" hidden>
           <summary>
             <img src="img/firefox.png" alt=""><b>Firefox</b><span class="req"><span data-l="en">140+</span><span data-l="ko">140 이상</span></span>
             <span class="state"></span><span class="chev" aria-hidden="true"></span>
@@ -212,6 +213,7 @@
           <div class="acc-body">
             <div class="acc-store">
               <a class="btn primary store" data-store="firefox"><img src="img/firefox.png" alt=""><span data-l="en">Firefox Add-ons</span><span data-l="ko">Firefox 부가 기능</span></a>
+              <p class="hint"><span data-l="en">The Firefox listing is coming later. For now you can load it from source; it stays until Firefox restarts.</span><span data-l="ko">파이어폭스 스토어 버전은 준비 중입니다. 지금은 소스에서 불러와 쓸 수 있고, 파이어폭스를 다시 시작하면 사라집니다.</span></p>
             </div>
             <div class="acc-src">
               <h3><span data-l="en">Install from source</span><span data-l="ko">소스에서 설치</span></h3>
@@ -220,15 +222,15 @@
             </div>
           </div>
         </details>
-        <details class="acc" id="install-edge" data-browser="edge" name="install">
+        <details class="acc" id="install-edge" data-browser="edge" name="install" hidden>
           <summary>
             <img src="img/edge.png" alt=""><b>Edge</b>
             <span class="state"></span><span class="chev" aria-hidden="true"></span>
           </summary>
           <div class="acc-body">
             <div class="acc-store">
-              <a class="btn primary store" data-store="edge"><img src="img/edge.png" alt=""><span data-l="en">Edge Add-ons</span><span data-l="ko">Edge 추가 기능</span></a>
-            <a class="alt store-alt" data-store="chrome"><span data-l="en">or get it from the Chrome Web Store</span><span data-l="ko">또는 Chrome 웹 스토어에서 설치</span></a>
+              <a class="btn primary store" data-store="chrome"><img src="img/chrome.png" alt=""><span data-l="en">Chrome Web Store</span><span data-l="ko">Chrome 웹 스토어</span></a>
+              <p class="hint"><span data-l="en">Edge installs from the Chrome Web Store. The first time, click <b>Allow extensions from other stores</b> at the top of the store page.</span><span data-l="ko">엣지는 Chrome 웹 스토어에서 설치합니다. 처음 한 번은 스토어 위쪽의 <b>다른 스토어의 확장 허용</b>을 눌러 주세요.</span></p>
             </div>
             <div class="acc-src">
               <h3><span data-l="en">Install from source</span><span data-l="ko">소스에서 설치</span></h3>
@@ -237,15 +239,15 @@
             </div>
           </div>
         </details>
-        <details class="acc" id="install-whale" data-browser="whale" name="install">
+        <details class="acc" id="install-whale" data-browser="whale" name="install" hidden>
           <summary>
             <img src="img/whale.png" alt=""><b>Whale</b>
             <span class="state"></span><span class="chev" aria-hidden="true"></span>
           </summary>
           <div class="acc-body">
             <div class="acc-store">
-              <a class="btn primary store" data-store="whale"><img src="img/whale.png" alt=""><span data-l="en">Whale Store</span><span data-l="ko">웨일 스토어</span></a>
-            <a class="alt store-alt" data-store="chrome"><span data-l="en">or get it from the Chrome Web Store</span><span data-l="ko">또는 Chrome 웹 스토어에서 설치</span></a>
+              <a class="btn primary store" data-store="chrome"><img src="img/chrome.png" alt=""><span data-l="en">Chrome Web Store</span><span data-l="ko">Chrome 웹 스토어</span></a>
+              <p class="hint"><span data-l="en">Whale installs extensions straight from the Chrome Web Store.</span><span data-l="ko">웨일은 Chrome 웹 스토어의 확장을 바로 설치할 수 있습니다.</span></p>
             </div>
             <div class="acc-src">
               <h3><span data-l="en">Install from source</span><span data-l="ko">소스에서 설치</span></h3>
