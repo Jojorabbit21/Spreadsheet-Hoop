@@ -245,3 +245,4 @@ table.sheet.fit { width: 100%; }
 .sheet .oncourt { color: var(--green); font-size: 8px; vertical-align: 1px; margin-right: 3px; }   /* on the floor now (live) */
 .sheet tr.injured td:not(.rn) .plink { color: var(--muted); }   /* pre-game roster: injured, see the injury report */
 .sheet .sort .arr { font-size: 7px; margin-left: 1px; vertical-align: 1px; }
+.sheet .tmo { color: #9c7a00; background: #fff4b8; font-weight: 700; font-size: 9px; padding: 0 3px; border-radius: 2px; margin-left: 2px; }   /* live game in a timeout */

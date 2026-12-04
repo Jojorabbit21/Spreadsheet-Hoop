@@ -1,7 +1,7 @@
 import {
   TEAMS, DEFAULT_SETTINGS, fetchScoreboard, fetchSummary, fetchAthlete, fetchTeam, fetchStandings, getSettings,
   fetchRoster, fetchSeasonAverages,
-  periodLabel, localTime, hasTeam, liveLabel,
+  periodLabel, localTime, hasTeam, liveLabel, isTimeout,
 } from "./api.js";
 import { t as L, setLang, getLang, LANGS, locale } from "./i18n.js";
 
@@ -67,7 +67,7 @@ const teamLink = (id, label, name = label) => id
   : { v: label };
 
 function statusCell(g) {
-  if (g.state === "in") return { html: `● ${esc(liveLabel(g))}`, cls: "live" };
+  if (g.state === "in") return { html: `● ${esc(liveLabel(g))}${g.timeout ? ` <span class="tmo">${esc(L("timeout"))}</span>` : ""}`, cls: "live" };
   if (g.state === "post") {
     const ot = g.detail && g.detail !== "Final" ? ` (${esc(g.detail.replace(/^Final\/?/, "") || g.detail)})` : "";
     return { html: `${L("final")}${ot}`, cls: "final" };
@@ -989,6 +989,13 @@ async function load() {
       sh.diff = sh.game.state === "in" && sh.data ? diffBox(sh.data, data) : null;
       sh.data = data;
       if (sh.game.state === "pre") loadPre(sh);
+      // the PbP is the surer sign of a timeout: its latest play is one
+      if (sh.game.state === "in" && data.plays?.length) {
+        const tmo = isTimeout(data.plays[data.plays.length - 1]);
+        sh.game.timeout = tmo;
+        const listed = state.games.find((x) => x.id === sh.id);
+        if (listed) listed.timeout = tmo;
+      }
     }
     state.error = "";
     state.updated = new Date();

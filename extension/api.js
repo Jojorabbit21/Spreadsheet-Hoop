@@ -125,12 +125,16 @@ export function parseGame(ev) {
     period: st.period || 0,
     clock: Number(st.clock || 0),
     displayClock: st.displayClock || "",
+    // a live game whose latest play is a timeout (scoreboard "situation"; the game sheet also checks the PbP)
+    timeout: st.type.state === "in" && isTimeout(comp.situation?.lastPlay),
     broadcast: casts.join(", "),
     venue: comp.venue?.fullName || "",
     away: parseTeam(side("away")),
     home: parseTeam(side("home")),
   };
 }
+
+export const isTimeout = (play) => /timeout/i.test(play?.type?.text || "");
 
 export function periodLabel(n) {
   return n <= 4 ? String(n) : n === 5 ? "OT" : `${n - 4}OT`;
