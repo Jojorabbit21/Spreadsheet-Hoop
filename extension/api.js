@@ -47,6 +47,25 @@ export async function fetchTeam(id) {
   return { team: schedule.team || {}, events: schedule.events || [], athletes: roster.athletes || [] };
 }
 
+// Team roster only (for the pre-game sheet).
+export async function fetchRoster(id) {
+  const d = await getJSON(`${BASE}/teams/${id}/roster`);
+  return d.athletes || [];
+}
+
+// One player's season averages (ESPN "core" API: ~28 KB a player, sent with CORS).
+// type: 2 regular season, 3 playoffs.
+const CORE = "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba";
+export async function fetchSeasonAverages(athleteId, year, type = 2) {
+  const d = await getJSON(`${CORE}/seasons/${year}/types/${type}/athletes/${athleteId}/statistics`);
+  const all = Object.fromEntries((d.splits?.categories || []).flatMap((c) => (c.stats || []).map((x) => [x.name, x])));
+  const v = (k) => all[k]?.displayValue ?? "";
+  return {
+    GP: v("gamesPlayed"), MIN: v("avgMinutes"), PTS: v("avgPoints"), REB: v("avgRebounds"), AST: v("avgAssists"),
+    "FG%": v("fieldGoalPct"), "3P%": v("threePointFieldGoalPct"),
+  };
+}
+
 // Conference standings (East, West).
 export async function fetchStandings() {
   const d = await getJSON("https://site.api.espn.com/apis/v2/sports/basketball/nba/standings");

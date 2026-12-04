@@ -32,7 +32,8 @@
   ],
   "host_permissions": [
     "https://site.api.espn.com/*",
-    "https://site.web.api.espn.com/*"
+    "https://site.web.api.espn.com/*",
+    "https://sports.core.api.espn.com/*"
   ],
   "commands": {
     "_execute_action": {

@@ -19,6 +19,7 @@
 ## Features
 
 - **Games** — every game of the day with records, scores and status. Live games show the quarter and clock in red. Browse other days with ◀ ▶.
+- **Before tip-off** — the game sheet becomes a preview: win probability, season series, a side-by-side team comparison, team leaders, the injury report (injury and expected return date), both rosters with season averages, and each team's last five games.
 - **Game sheet** — quarter-by-quarter scores, a box score split into starters and bench (MIN, PTS, REB, AST, FG, 3PT, FT, STL, BLK, TO, PF, TS%, +/-), team shooting percentages, and the full play-by-play below it.
   - Play-by-play can be filtered to scoring plays or a single quarter, and sorted either way.
   - During a live game, the five players on the floor are marked with ●, and every stat that changed since the last refresh is highlighted: green for good changes, red for bad ones, yellow for neutral ones such as minutes.

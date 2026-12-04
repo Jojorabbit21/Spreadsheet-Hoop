@@ -16,6 +16,9 @@ const STR = {
     sort: "정렬", sortToggle: "정렬 바꾸기", time: "시간", play: "플레이",
     starters: "선발", bench: "벤치", onCourt: "코트 위",
     all: "전체", quarterN: (p) => `${p}쿼터`, scoringArg: "득점",
+    // pre-game
+    matchup: "매치업", winProb: "승리 확률", series: "시즌 맞대결", l10: "최근 10경기", ppg: "평균 득점", oppg: "평균 실점",
+    leaders: "팀 리더", injuries: "부상자 명단", injury: "부상", ret: "복귀", noInjuries: "부상자 없음", last5: "최근 5경기",
     // standings
     standings: "NBA 순위", East: "동부", West: "서부", streak: "연속", home: "홈", road: "원정",
     // team
@@ -56,6 +59,8 @@ const STR = {
     sort: "Sort", sortToggle: "Toggle order", time: "Time", play: "Play",
     starters: "Starters", bench: "Bench", onCourt: "On the floor",
     all: "All", quarterN: (p) => `Q${p}`, scoringArg: "Scoring",
+    matchup: "Matchup", winProb: "Win prob.", series: "Series", l10: "Last 10", ppg: "PPG", oppg: "Opp PPG",
+    leaders: "Leaders", injuries: "Injury report", injury: "Injury", ret: "Back", noInjuries: "No injuries", last5: "Last 5",
     standings: "NBA Standings", East: "East", West: "West", streak: "Strk", home: "Home", road: "Road",
     record: "Record", recordVal: (w, l, p) => `${w}-${l} (${p})`, homeRoad: "Home / Road",
     rank: "Standing", divRank: (div, n) => `${ordinal(n)} in ${div} Division`,

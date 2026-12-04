@@ -1,5 +1,6 @@
 import {
   TEAMS, DEFAULT_SETTINGS, fetchScoreboard, fetchSummary, fetchAthlete, fetchTeam, fetchStandings, getSettings,
+  fetchRoster, fetchSeasonAverages,
   periodLabel, localTime, hasTeam, liveLabel,
 } from "./api.js";
 import { t as L, setLang, getLang, LANGS, locale } from "./i18n.js";
@@ -29,6 +30,7 @@ const state = {
   period: 0,               // PbP quarter filter, 0 = all
   playsAsc: false,         // PbP order: false = latest first
   rosterSort: { key: "jersey", asc: true },   // team sheet roster order
+  preSort: { key: "PTS", asc: false },        // pre-game rosters order
   settings: { ...DEFAULT_SETTINGS },
   updated: null,
   error: "",
@@ -369,9 +371,156 @@ function standingsSheet() {
   return sheet({ cols, rows });
 }
 
+// ───────────── pre-game sheet ─────────────
+// Before tip-off the game sheet shows the matchup instead of a box score: team comparison, leaders,
+// injury report, both rosters with season averages, and each team's last five games.
+// state.summary is the pre-game summary; state.pre holds the rosters and the players' season averages.
+const PRE_COLS = [84, 26, 34, 34, 34, 34, 36, 36];   // fits the popup without side-scrolling
+const PRE_STATS = ["GP", "MIN", "PTS", "REB", "AST", "FG%", "3P%"];
+// [label, ESPN team stat, is higher better? (null: no comparison)]
+const COMPARE = [
+  ["streak", "streak", null], ["l10", "Last Ten Games", null],
+  ["ppg", "avgPoints", true], ["oppg", "avgPointsAgainst", false],
+  ["FG%", "fieldGoalPct", true], ["3P%", "threePointFieldGoalPct", true],
+  ["REB", "avgRebounds", true], ["AST", "avgAssists", true],
+  ["STL", "avgSteals", true], ["BLK", "avgBlocks", true], ["TO", "avgTotalTurnovers", false],
+];
+const LEADERS = [["pointsPerGame", "PTS"], ["reboundsPerGame", "REB"], ["assistsPerGame", "AST"]];
+const INJ_ORDER = { Out: 0, Suspension: 1, "Day-To-Day": 2 };
+
+function preSheet(g) {
+  const cols = PRE_COLS, span = cols.length;
+  const s = state.summary;
+  const rows = [...titleRows(g, span)];
+  if (!s) {
+    rows.push({ cells: [{ v: state.error ? L("loadFailed") : L("loading"), span, cls: "empty" }] });
+    return sheet({ cols, rows, fit: false });
+  }
+  const blank = () => rows.push({ cls: "blank", cells: [{ v: "", span }] });
+  const sides = [g.away, g.home];
+  const plink = (a) => (a?.id
+    ? `<span class="plink" data-athlete="${esc(a.id)}" data-name="${esc(a.shortName || a.displayName)}">${esc(a.shortName || a.displayName)}</span>`
+    : esc(a?.shortName || ""));
+
+  // team comparison; the better side is bold
+  blank();
+  rows.push({ cls: "hdr", cells: [{ v: L("matchup"), span: 2 }, ...sides.map((t) => ({ ...teamLink(t.id, t.abbr), span: 3, cls: "c" }))] });
+  const cmp = (label, a, b, better) => {
+    const x = parseFloat(a), y = parseFloat(b);
+    const lead = better == null || !Number.isFinite(x) || !Number.isFinite(y) || x === y ? 0 : (x > y) === better ? 1 : 2;
+    rows.push({ cells: [{ v: label, span: 2, cls: "lbl" },
+      { v: a ?? "", span: 3, cls: `c${lead === 1 ? " b" : ""}` }, { v: b ?? "", span: 3, cls: `c${lead === 2 ? " b" : ""}` }] });
+  };
+  const pr = s.predictor;
+  if (pr?.awayTeam?.gameProjection && pr?.homeTeam?.gameProjection) {
+    cmp(L("winProb"), `${Number(pr.awayTeam.gameProjection).toFixed(1)}%`, `${Number(pr.homeTeam.gameProjection).toFixed(1)}%`, true);
+  }
+  cmp(L("record"), g.away.record, g.home.record, null);
+  const ser = s.seasonseries?.[0];
+  if (ser?.events?.length) {
+    const won = (t) => ser.events.filter((e) => e.statusType?.state === "post"
+      && e.competitors?.some((c) => c.team?.id === t.id && c.winner)).length;
+    const played = ser.events.filter((e) => e.statusType?.state === "post").length;
+    cmp(`${L("series")} ${played}/${ser.events.length}`, won(g.away), won(g.home), true);
+  }
+  const tstat = Object.fromEntries((s.boxscore?.teams || []).map((t) =>
+    [t.team.id, Object.fromEntries((t.statistics || []).map((x) => [x.name, x.displayValue]))]));
+  for (const [key, name, better] of COMPARE) {
+    const a = tstat[g.away.id]?.[name], b = tstat[g.home.id]?.[name];
+    if (a != null || b != null) cmp(L(key), a, b, better);
+  }
+
+  // team leaders
+  if (s.leaders?.length) {
+    blank();
+    rows.push({ cls: "hdr", cells: [L("leaders"), { v: "", cls: "c" }, { v: L("player"), span: 5 }, { v: "", cls: "n" }] });
+    for (const t of sides) {
+      const tl = s.leaders.find((x) => x.team?.id === t.id);
+      LEADERS.forEach(([name, label], i) => {
+        const top = tl?.leaders?.find((x) => x.name === name)?.leaders?.[0];
+        if (!top) return;
+        rows.push({ cells: [i ? "" : { ...teamLink(t.id, t.abbr), cls: "b" }, { v: label, cls: "c" },
+          { html: plink(top.athlete), span: 5 }, { v: top.displayValue, cls: "n b" }] });
+      });
+    }
+  }
+
+  // injury report
+  blank();
+  rows.push({ cls: "hdr", cells: [L("injuries"), { v: "", cls: "c" }, { v: L("status"), span: 2 }, { v: L("injury"), span: 3 }, { v: L("ret"), cls: "c" }] });
+  const injured = sides.flatMap((t) => (s.injuries?.find((x) => x.team?.id === t.id)?.injuries || []).map((i) => ({ t, i })))
+    .sort((x, y) => sides.indexOf(x.t) - sides.indexOf(y.t) || (INJ_ORDER[x.i.status] ?? 9) - (INJ_ORDER[y.i.status] ?? 9));
+  if (!injured.length) rows.push({ cells: [{ v: L("noInjuries"), span, cls: "empty" }] });
+  for (const { t, i } of injured) {
+    const d = i.details || {};
+    const what = [d.type && d.type !== i.status ? d.type : "",
+      d.detail && d.detail !== "Not Specified" ? d.detail : ""].filter(Boolean).join(" · ");
+    const back = /^\d{4}-(\d\d)-(\d\d)/.exec(d.returnDate || "");
+    rows.push({ cells: [{ html: plink(i.athlete) }, { v: t.abbr, cls: "c" },
+      { v: i.status || "", span: 2, cls: "neg" }, { html: `<span title="${esc(what)}">${esc(what)}</span>`, span: 3 },
+      { v: back ? `${Number(back[1])}/${Number(back[2])}` : "", cls: "c" }] });
+  }
+
+  // rosters with season averages (filled in as they arrive)
+  const { key: sk, asc } = state.preSort;
+  const hd = (key, label, cls) => ({
+    html: `<span class="sort" data-psort="${key}" title="${L("sort")}">${label}${sk === key ? `<span class="arr">${asc ? "▲" : "▼"}</span>` : ""}</span>`, cls,
+  });
+  for (const t of sides) {
+    blank();
+    rows.push({ cls: "team", cells: [{ ...teamLink(t.id, t.full || t.name, t.abbr), span }] });
+    rows.push({ cls: "hdr", cells: [hd("name", L("player")), ...PRE_STATS.map((k) => hd(k, k, "n"))] });
+    const roster = state.pre?.rosters?.[t.id];
+    if (!roster) { rows.push({ cells: [{ v: L("loading"), span, cls: "empty" }] }); continue; }
+    const stats = state.pre.stats;
+    const key = (a) => {
+      if (sk === "name") return a.displayName || null;
+      const v = parseFloat(stats[a.id]?.[sk]);
+      return Number.isFinite(v) ? v : null;
+    };
+    const list = roster.slice().sort((a, b) => {
+      const x = key(a), y = key(b);
+      if (x === null || y === null) return x === y ? 0 : x === null ? 1 : -1;   // no stats: last
+      const c = typeof x === "number" ? x - y : String(x).localeCompare(String(y));
+      return asc ? c : -c;
+    });
+    for (const a of list) {
+      const st = stats[a.id];
+      const inj = a.injuries?.[0]?.status;
+      rows.push({
+        cls: inj ? "injured" : "",
+        attrs: inj ? `title="${esc(inj)}"` : "",
+        cells: [{ html: plink(a) }, ...PRE_STATS.map((k) => ({ v: st === undefined ? "…" : st?.[k] ?? "", cls: k === "PTS" ? "n b" : "n" }))],
+      });
+    }
+  }
+
+  // each team's last five games, latest first
+  for (const t of sides) {
+    const lf = s.lastFiveGames?.find((x) => x.team?.id === t.id);
+    if (!lf?.events?.length) continue;
+    blank();
+    rows.push({ cls: "hdr", cells: [{ v: `${t.abbr} · ${L("last5")}`, span: 3 }, { v: L("opp"), span: 2, cls: "c" }, { v: L("result"), span: 2, cls: "c" }, ""] });
+    for (const e of lf.events.slice().reverse()) {
+      const home = e.homeTeamId === t.id;
+      const mine = home ? e.homeTeamScore : e.awayTeamScore, opp = home ? e.awayTeamScore : e.homeTeamScore;
+      const w = e.gameResult === "W";
+      rows.push({ cells: [
+        { v: e.gameDate ? md(new Date(e.gameDate)) : "", span: 3 },
+        { v: `${e.atVs === "@" ? "@" : "vs "}${e.opponent?.abbreviation || ""}`, span: 2, cls: "c" },
+        { html: `<span class="glink" data-event="${esc(e.id)}" data-date="${esc(e.gameDate || "")}">${esc(`${e.gameResult || ""} ${mine}-${opp}`)}</span>`,
+          span: 2, cls: `c ${w ? "win" : "lose"}` },
+        "",
+      ] });
+    }
+  }
+  return sheet({ cols, rows, fit: false });
+}
+
 // Game sheet: box score on top, play-by-play below, one continuous row count.
 // The two parts keep their own column widths (the box is wider than the popup).
 function gameSheet(g) {
+  if (g.state === "pre") return preSheet(g);
   const box = boxSheet(g);
   if (g.state === "pre" || !state.summary) return sheet({ ...box, minRows: 24 });
   // PbP spans exactly columns A–H of the box grid; I onward stay as empty grid cells
@@ -658,6 +807,7 @@ function render() {
   const kind = sh?.kind || state.view;      // scores | standings | settings | game | team | player
   state.summary = kind === "game" ? sh.data : null;
   state.boxDiff = kind === "game" ? sh.diff : null;
+  state.pre = kind === "game" ? sh.pre : null;
   state.team = kind === "team" ? sh.data : null;
   state.teamName = kind === "team" ? sh.label : "";
   state.player = kind === "player" ? sh.data : null;
@@ -677,7 +827,7 @@ function render() {
   [view.scrollTop, view.scrollLeft] = keep;
 
   $("datenav").classList.toggle("hidden", kind !== "scores");
-  $("filter").classList.toggle("hidden", kind !== "game");
+  $("filter").classList.toggle("hidden", kind !== "game" || g.state === "pre");
   $("scoring").checked = state.scoringOnly;
   if (kind === "game") {
     const n = Math.max(4, g.period || 0, g.away.lines.length);
@@ -713,6 +863,11 @@ function wire() {
   const view = $("view");
   view.querySelectorAll("tr.game").forEach((tr) => tr.addEventListener("click", () => openGame(tr.dataset.id)));
   $("qsort")?.addEventListener("click", () => { state.playsAsc = !state.playsAsc; render(); });
+  view.querySelectorAll("[data-psort]").forEach((el) => el.addEventListener("click", () => {
+    const k = el.dataset.psort, r = state.preSort;
+    state.preSort = { key: k, asc: r.key === k ? !r.asc : k === "name" };   // stats start high-to-low
+    render();
+  }));
   view.querySelectorAll("[data-rsort]").forEach((el) => el.addEventListener("click", () => {
     const k = el.dataset.rsort, r = state.rosterSort;
     state.rosterSort = { key: k, asc: r.key === k ? !r.asc : true };
@@ -829,12 +984,11 @@ async function load() {
     const sh = active();
     if (sh?.kind === "game") {
       sh.game = state.games.find((x) => x.id === sh.id) || sh.game;   // fresher score if it's on this day
-      if (sh.game.state !== "pre") {
-        const data = await fetchSummary(sh.id);
-        // a live game marks what changed since the last refresh; cleared on the next one
-        sh.diff = sh.game.state === "in" && sh.data ? diffBox(sh.data, data) : null;
-        sh.data = data;
-      }
+      const data = await fetchSummary(sh.id);
+      // a live game marks what changed since the last refresh; cleared on the next one
+      sh.diff = sh.game.state === "in" && sh.data ? diffBox(sh.data, data) : null;
+      sh.data = data;
+      if (sh.game.state === "pre") loadPre(sh);
     }
     state.error = "";
     state.updated = new Date();
@@ -844,6 +998,27 @@ async function load() {
   render();
   setStatus();
   schedule();
+}
+
+// Pre-game extras: both rosters, then every player's season averages, drawn as they arrive.
+async function loadPre(sh) {
+  if (sh.pre) return;
+  const pre = (sh.pre = { rosters: {}, stats: {} });
+  const season = sh.data?.header?.season || {};
+  const type = season.type === 3 ? 3 : 2;
+  let frame = 0;
+  const redraw = () => {
+    if (frame) return;
+    frame = requestAnimationFrame(() => { frame = 0; if (state.view === sh.key) render(); });
+  };
+  await Promise.all([sh.game.away, sh.game.home].map(async (t) => {
+    try { pre.rosters[t.id] = await fetchRoster(t.id); } catch { pre.rosters[t.id] = []; }
+    redraw();
+    await Promise.all(pre.rosters[t.id].map(async (a) => {
+      try { pre.stats[a.id] = season.year ? await fetchSeasonAverages(a.id, season.year, type) : null; } catch { pre.stats[a.id] = null; }
+      redraw();
+    }));
+  }));
 }
 
 function schedule() {

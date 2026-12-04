@@ -36,6 +36,7 @@ NBA 경기 점수와 기록을 스프레드시트 모양의 팝업으로 보여�
 | `notifications` | 응원 팀 경기의 시작·접전·종료 알림 |
 | host `site.api.espn.com` | 경기 점수·박스스코어·순위·팀 일정 조회 (읽기 전용) |
 | host `site.web.api.espn.com` | 선수 프로필·시즌 기록 조회 (읽기 전용) |
+| host `sports.core.api.espn.com` | 경기 전 시트의 선수별 시즌 평균 조회 (읽기 전용) |
 
 ### 개인정보
 
