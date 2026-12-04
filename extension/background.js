@@ -47,7 +47,7 @@ async function updateBadge(games, s) {
     const opp = me === fav.away ? fav.home : fav.away;
     const diff = me.score - opp.score;
     if (fav.state === "in") {
-      text = diff > 0 ? `+${diff}` : diff < 0 ? String(diff) : "TIE";
+      text = diff > 0 ? `+${diff}` : diff < 0 ? String(diff) : "T";
       color = diff > 0 ? "#238636" : diff < 0 ? "#da3633" : "#6e7681";
       title = `${line(fav)} · ${liveLabel(fav)}`;
     } else if (fav.state === "post") {
