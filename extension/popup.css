@@ -237,6 +237,8 @@ table.sheet.fit { width: 100%; }
 .sheet tr.pct td:not(.rn) { font-weight: 700; background: #f2f2f2; }
 /* PbP rows: grid cells to the right of column H */
 .sheet tr.score td.pad { background: #fff; }
+.sheet tr.sub td:not(.rn) { color: var(--muted); }
+.sheet tr.sub td.wrap .plink { color: #5b7fa8; }
 
 /* live box score: cells that changed at the last refresh */
 .sheet tr td.chg.up:not(.rn) { background: #e2f0d9; color: #217346; font-weight: 700; }

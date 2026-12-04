@@ -27,6 +27,7 @@ const state = {
   player: null,
   playerName: "",
   scoringOnly: false,
+  hideSubs: false,         // PbP: hide substitution rows
   period: 0,               // PbP quarter filter, 0 = all
   playsAsc: false,         // PbP order: false = latest first
   rosterSort: { key: "jersey", asc: true },   // team sheet roster order
@@ -134,6 +135,8 @@ function scoreHtml(p, g) {
   return p.team?.id === g.away.id ? `<b>${away}</b>-${home}` : p.team?.id === g.home.id ? `${away}-<b>${home}</b>` : `${away}-${home}`;
 }
 
+const isSub = (p) => /substitution/i.test(p.type?.text || "");
+
 // Play-by-play section, drawn under the box score in the game sheet.
 function playsPart(g, width = 342) {
   const cols = [30, 38, 40, 54, width - 162];
@@ -161,18 +164,24 @@ function playsPart(g, width = 342) {
   let plays = (state.summary.plays || []).slice();
   if (!state.playsAsc) plays.reverse();
   if (state.scoringOnly) plays = plays.filter((p) => p.scoringPlay);
+  if (state.hideSubs) plays = plays.filter((p) => !isSub(p));
   if (state.period) plays = plays.filter((p) => p.period?.number === state.period);
   if (!plays.length) rows.push({ cells: [{ v: L("noPlays"), span: 5, cls: "empty" }] });
+  const link = (a) => `<span class="plink" data-athlete="${esc(a.id)}" data-name="${esc(a.shortName || a.displayName)}">${esc(a.shortName || a.displayName)}</span>`;
   for (const p of plays) {
     let text = esc(p.text);
-    for (const part of p.participants || []) {
+    // "X enters the game for Y" → "IN X · OUT Y"; participants are [in, out]
+    const [pin, pout] = (p.participants || []).map((x) => people[x.athlete?.id]);
+    const sub = isSub(p) && pin?.displayName && pout?.displayName;
+    if (sub) text = `IN ${link(pin)} · OUT ${link(pout)}`;
+    else for (const part of p.participants || []) {
       const a = people[part.athlete?.id];
       if (!a?.displayName) continue;
       const name = esc(a.displayName);
       text = text.replace(name, `<span class="plink" data-athlete="${esc(a.id)}" data-name="${esc(a.shortName || a.displayName)}">${name}</span>`);
     }
     rows.push({
-      cls: p.scoringPlay ? "score" : "",
+      cls: p.scoringPlay ? "score" : isSub(p) ? "sub" : "",
       cells: [
         { v: periodLabel(p.period?.number || 0), cls: "c" },
         { v: p.clock?.displayValue || "", cls: `n ${/:/.test(p.clock?.displayValue || ":") ? "" : "secs"}` },
@@ -829,6 +838,7 @@ function render() {
   $("datenav").classList.toggle("hidden", kind !== "scores");
   $("filter").classList.toggle("hidden", kind !== "game" || g.state === "pre");
   $("scoring").checked = state.scoringOnly;
+  $("hidesubs").checked = state.hideSubs;
   if (kind === "game") {
     const n = Math.max(4, g.period || 0, g.away.lines.length);
     $("period").innerHTML = `<option value="0">${esc(L("all"))}</option>` + Array.from({ length: n }, (_, i) => {
@@ -1118,6 +1128,7 @@ $("next").addEventListener("click", () => shiftDay(1));
 $("today").addEventListener("click", goToday);
 $("refresh").addEventListener("click", () => load());
 $("scoring").addEventListener("change", (e) => { state.scoringOnly = e.target.checked; render(); });
+$("hidesubs").addEventListener("change", (e) => { state.hideSubs = e.target.checked; render(); });
 $("period").addEventListener("change", (e) => { state.period = Number(e.target.value); render(); });
 document.addEventListener("keydown", (e) => {
   if (e.altKey && !e.ctrlKey && !e.metaKey) {

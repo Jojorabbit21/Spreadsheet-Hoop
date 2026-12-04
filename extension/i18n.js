@@ -9,7 +9,7 @@ const STR = {
     // static chrome
     filename: "Spreadsheet_Hoop.xlsx", saved: "저장됨", calculating: "계산 중…",
     prevDay: "이전 날짜 (←)", nextDay: "다음 날짜 (→)", today: "오늘", todayKey: "오늘 (T)", refreshKey: "새로고침 (R)",
-    scoringOnly: "득점만", scoringTitle: "득점 플레이만", quarter: "쿼터",
+    scoringOnly: "득점만", scoringTitle: "득점 플레이만", hideSubs: "교체 숨김", hideSubsTitle: "교체 기록 숨기기", quarter: "쿼터",
     // common
     team: "팀", score: "점수", status: "상태", player: "선수", total: "합계", final: "종료", timeout: "Timeout",
     loading: "불러오는 중…", loadFailed: "불러오지 못함", noGames: "경기 없음", noPlays: "기록 없음",
@@ -53,7 +53,7 @@ const STR = {
     app: "Spreadsheet Hoop",
     filename: "Spreadsheet_Hoop.xlsx", saved: "Saved", calculating: "Calculating…",
     prevDay: "Previous day (←)", nextDay: "Next day (→)", today: "Today", todayKey: "Today (T)", refreshKey: "Refresh (R)",
-    scoringOnly: "Scoring only", scoringTitle: "Scoring plays only", quarter: "Quarter",
+    scoringOnly: "Scoring only", scoringTitle: "Scoring plays only", hideSubs: "No subs", hideSubsTitle: "Hide substitutions", quarter: "Quarter",
     team: "Team", score: "Score", status: "Status", player: "Player", total: "Total", final: "Final", timeout: "Timeout",
     loading: "Loading…", loadFailed: "Failed to load", noGames: "No games", noPlays: "No plays",
     sort: "Sort", sortToggle: "Toggle order", time: "Time", play: "Play",
