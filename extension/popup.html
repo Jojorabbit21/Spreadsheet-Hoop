@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>Spreadsheet Hoop</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="titlebar">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span id="filename" data-i18n="filename">Spreadsheet_Hoop.xlsx</span>
+    <span class="saved" data-i18n="saved">저장됨</span>
+  </div>
+  <nav id="menu"></nav>
+  <div id="toolbar">
+    <span id="datenav">
+      <button id="prev" title="이전 날짜 (←)" data-i18n-title="prevDay">◀</button>
+      <span id="day"></span>
+      <button id="next" title="다음 날짜 (→)" data-i18n-title="nextDay">▶</button>
+      <button id="today" title="오늘 (T)" data-i18n-title="todayKey" data-i18n="today">오늘</button>
+    </span>
+    <span id="filter" class="hidden">
+      <label title="득점 플레이만" data-i18n-title="scoringTitle"><input type="checkbox" id="scoring"> <span data-i18n="scoringOnly">득점만</span></label>
+      <select id="period" title="쿼터" data-i18n-title="quarter"></select>
+    </span>
+    <span class="spacer"></span>
+    <button id="refresh" title="새로고침 (R)" data-i18n-title="refreshKey">↻</button>
+  </div>
+  <div id="formulabar">
+    <span id="namebox">A1</span>
+    <span class="fx">fx</span>
+    <span id="formula"></span>
+  </div>
+  <main id="view"><div class="loading" data-i18n="calculating">계산 중…</div></main>
+  <div id="tabs"></div>
+  <footer id="status"></footer>
+  <div id="about"></div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

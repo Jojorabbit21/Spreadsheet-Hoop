@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Dev only (not in the store zip): opens popup.html in a normal browser tab with
+     the chrome.* APIs the popup uses replaced by localStorage. -->
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>Spreadsheet Hoop preview</title>
+  <style>html { background: #d9d9d9; } body { margin: 24px auto !important; box-shadow: 0 6px 24px rgba(0,0,0,.25); }</style>
+  <script>
+    const read = (k) => JSON.parse(localStorage.getItem(k) || "{}");
+    const area = (k) => ({
+      get: async (q) => {
+        const all = read(k);
+        if (q && typeof q === "object" && !Array.isArray(q)) return { ...q, ...all };
+        if (typeof q === "string") return q in all ? { [q]: all[q] } : {};
+        return all;
+      },
+      set: async (o) => localStorage.setItem(k, JSON.stringify({ ...read(k), ...o })),
+    });
+    window.chrome = { storage: { sync: area("wollu.sync"), session: area("wollu.session") } };
+  </script>
+</head>
+<body>
+  <script type="module">
+    const html = await (await fetch("popup.html")).text();
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    doc.head.querySelectorAll('link[rel="stylesheet"]').forEach((l) => document.head.append(l));
+    document.body.innerHTML = doc.body.innerHTML;
+    const s = document.createElement("script");
+    s.type = "module";
+    s.src = "popup.js";
+    document.body.append(s);
+  </script>
+</body>
+</html>

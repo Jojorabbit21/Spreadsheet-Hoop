@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "Spreadsheet Hoop",
+    "description": "Extension name"
+  },
+  "appDesc": {
+    "message": "일하면서 몰래 보는 농구 스코어. 엑셀 시트처럼 생긴 팝업으로 실시간 점수, 플레이별 기록, 박스스코어, 선수 정보를 확인하고 응원 팀 점수 차를 툴바 배지와 알림으로 받아보세요.",
+    "description": "Store description, max 132 chars"
+  },
+  "openCmd": {
+    "message": "Spreadsheet Hoop 열기",
+    "description": "Keyboard shortcut description"
+  }
+}

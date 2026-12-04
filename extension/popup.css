@@ -1,0 +1,245 @@
+:root {
+  --green: #217346;
+  --green-dark: #185c37;
+  --grid: #e1e1e1;
+  --hdr: #f3f3f3;
+  --hdr-fg: #666;
+  --ink: #222;
+  --muted: #8a8a8a;
+  --red: #c00000;
+  --fill-fav: #ffe699;
+  --fill-alt: #fffaeb;
+  --fill-score: #fff2cc;
+  --fill-team: #c6e0b4;
+  --sel: #217346;
+  --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  width: 360px;
+  height: 480px;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: var(--ink);
+  font: 11px/1.35 var(--sans);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+button {
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: 1px 6px;
+  cursor: pointer;
+}
+button:hover { background: #e9e9e9; border-color: #d4d4d4; }
+.hidden { display: none !important; }
+
+/* ── window chrome ── */
+#titlebar {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--green); color: #fff;
+  padding: 3px 8px; height: 22px;
+}
+#titlebar .dots { display: flex; gap: 4px; }
+#titlebar .dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.45); }
+#filename { flex: 1; text-align: center; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#titlebar .saved { opacity: .75; font-size: 10px; }
+
+#toolbar {
+  display: flex; align-items: center; gap: 2px;
+  background: #f8f8f8; border-bottom: 1px solid #d4d4d4;
+  padding: 2px 6px; height: 26px;
+}
+#datenav { display: flex; align-items: center; gap: 2px; }
+#day { min-width: 74px; text-align: center; color: var(--ink); }
+#prev, #next { font-size: 8px; color: #555; }
+#filter { display: flex; align-items: center; gap: 10px; color: #444; }
+#filter label { display: flex; align-items: center; gap: 4px; }
+#filter input { accent-color: var(--green); margin: 0; }
+#filter select { font: inherit; font-size: 11px; height: 18px; padding: 0 2px; border: 1px solid #c8c8c8; border-radius: 2px; background: #fff; }
+.spacer { flex: 1; }
+
+#formulabar {
+  display: flex; align-items: center;
+  border-bottom: 1px solid #d4d4d4;
+  height: 22px; background: #fff;
+}
+#namebox {
+  width: 46px; padding: 0 6px; border-right: 1px solid #d4d4d4; height: 100%;
+  display: flex; align-items: center; color: #333;
+}
+.fx { color: var(--muted); font-style: italic; padding: 0 6px; border-right: 1px solid #e6e6e6; }
+#formula {
+  flex: 1; padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-family: Consolas, Menlo, monospace; font-size: 10.5px; color: #333;
+}
+
+main { flex: 1; overflow: auto; background: #fff; position: relative; }
+main::-webkit-scrollbar { width: 10px; height: 10px; }
+main::-webkit-scrollbar-track { background: #f3f3f3; }
+main::-webkit-scrollbar-thumb { background: #c8c8c8; border: 2px solid #f3f3f3; border-radius: 5px; }
+.loading { padding: 10px; color: var(--muted); }
+
+/* ── sheet tabs + status bar ── */
+/* ── top menu (fixed pages): a classic WinForms MenuStrip ── */
+#menu {
+  display: flex; align-items: center; gap: 0;
+  background: #f0f0f0; border-bottom: 1px solid #dadada;
+  height: 22px; padding: 0 2px; flex-shrink: 0;
+  font-family: "Segoe UI", Tahoma, var(--sans); font-size: 12px;
+}
+#menu button {
+  height: 20px; padding: 0 7px; border: 1px solid transparent; border-radius: 0;
+  color: #000; background: transparent; line-height: 18px;
+}
+#menu button:hover { background: #e5f3ff; border-color: #cce8ff; }
+#menu button.on, #menu button:active { background: #cce8ff; border-color: #99d1ff; }
+#menu u { text-decoration: underline; text-underline-offset: 1px; }
+
+/* ── bottom: open sheets, wraps onto more rows when full ── */
+#tabs {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0;
+  background: #f3f3f3; border-top: 1px solid #d4d4d4;
+  min-height: 24px; padding: 1px 4px 0; flex-shrink: 0;
+}
+#tabs .tab {
+  display: inline-flex; align-items: center; gap: 2px;
+  height: 22px; padding: 0 2px 0 8px; margin-top: 1px;
+  color: #444; white-space: nowrap; border-right: 1px solid #ddd; cursor: pointer;
+}
+#tabs .tab:hover { background: #e8e8e8; }
+#tabs .tab.on {
+  background: #fff2cc; color: var(--green); font-weight: 600;
+  border-bottom: 2px solid var(--green);
+}
+#tabs .x {
+  border: none; padding: 0 3px; height: 16px; line-height: 14px;
+  color: var(--muted); font-size: 12px; font-weight: 400; border-radius: 2px;
+}
+#tabs .x:hover { background: #d9d9d9; color: var(--ink); }
+#tabs .hint { color: var(--muted); font-size: 10px; height: 22px; line-height: 22px; padding: 0 4px; }
+
+footer {
+  background: var(--green); color: #e8f3ec;
+  padding: 0 8px; height: 18px; line-height: 18px; font-size: 10px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* version · copyright line: same look as the status bar */
+#about {
+  background: var(--green); color: #e8f3ec;
+  padding: 0 8px; height: 18px; line-height: 18px; font-size: 10px; flex-shrink: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+footer .err { color: #ffd6d6; font-weight: 600; }
+
+/* ── the grid ── */
+table.sheet { border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+table.sheet.fit { width: 100%; }
+.sheet th, .sheet td {
+  border-right: 1px solid var(--grid);
+  border-bottom: 1px solid var(--grid);
+  height: 19px; padding: 0 4px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sheet thead th {
+  position: sticky; top: 0; z-index: 2;
+  background: var(--hdr); color: var(--hdr-fg); font-weight: 400; text-align: center;
+  border-bottom-color: #d0d0d0;
+}
+.sheet .rn {
+  position: sticky; left: 0; z-index: 1;
+  background: var(--hdr); color: var(--hdr-fg); text-align: center;
+  width: 24px; padding: 0; border-right-color: #d0d0d0;
+}
+.sheet thead .rn { z-index: 3; }
+.sheet td.n { text-align: right; padding: 0 3px 0 1px; text-overflow: clip; }
+.sheet td.c { text-align: center; padding: 0 1px; text-overflow: clip; }
+.sheet tr.hdr td:not(.rn) { font-weight: 700; background: #e2efda; }
+.sheet tr.note td:not(.rn) { color: var(--muted); font-style: italic; }
+.sheet tr.blank td:not(.rn) { height: 10px; }
+.sheet tr.blank td.rn { height: 10px; font-size: 0; }
+.sheet tr.game { cursor: pointer; }
+.sheet tr.game.first td:not(.rn) { border-bottom-color: transparent; }   /* one game = two rows, no line between */
+.sheet tr.alt td:not(.rn) { background: var(--fill-alt); }
+.sheet tr.fav td:not(.rn) { background: var(--fill-fav); }
+/* Games: one game = a card of two rows (.first + the next row); hover, press and selection cover both */
+.sheet tr.game.first:hover td:not(.rn),
+.sheet tr.game.first:has(+ tr.game:hover) td:not(.rn),
+.sheet tr.game.first:hover + tr.game td:not(.rn),
+.sheet tr.game.first + tr.game:hover td:not(.rn) { background: #f2f8f4; }
+.sheet tr.game.fav.first:hover td:not(.rn),
+.sheet tr.game.fav.first:has(+ tr.game:hover) td:not(.rn),
+.sheet tr.game.fav.first:hover + tr.game td:not(.rn),
+.sheet tr.game.fav.first + tr.game:hover td:not(.rn) { background: #ffdc73; }
+.sheet tr.game.first:active td:not(.rn),
+.sheet tr.game.first:has(+ tr.game:active) td:not(.rn),
+.sheet tr.game.first:active + tr.game td:not(.rn),
+.sheet tr.game.first + tr.game:active td:not(.rn) { background: #dcefe3; }
+.sheet tr.game.fav.first:active td:not(.rn),
+.sheet tr.game.fav.first:has(+ tr.game:active) td:not(.rn),
+.sheet tr.game.fav.first:active + tr.game td:not(.rn),
+.sheet tr.game.fav.first + tr.game:active td:not(.rn) { background: #ffd04d; }
+/* selected game: one outline around the card */
+.sheet tr.game.sel.first td:not(.rn) { box-shadow: inset 0 2px 0 -1px var(--sel); }
+.sheet tr.game.sel:not(.first) td:not(.rn) { box-shadow: inset 0 -2px 0 -1px var(--sel); }
+.sheet tr.game.sel.first td:nth-child(2) { box-shadow: inset 0 2px 0 -1px var(--sel), inset 2px 0 0 -1px var(--sel); }
+.sheet tr.game.sel:not(.first) td:nth-child(2) { box-shadow: inset 0 -2px 0 -1px var(--sel), inset 2px 0 0 -1px var(--sel); }
+.sheet tr.game.sel.first td:last-child { box-shadow: inset 0 2px 0 -1px var(--sel), inset -2px 0 0 -1px var(--sel); }
+.sheet tr.game.sel:not(.first) td:last-child { box-shadow: inset 0 -2px 0 -1px var(--sel), inset -2px 0 0 -1px var(--sel); }
+.sheet .b { font-weight: 700; }
+.sheet .win { font-weight: 700; }
+.sheet .lose { color: var(--muted); }
+.sheet .live { color: var(--red); font-weight: 600; }
+.sheet .final { color: #555; }
+.sheet .sched { color: #1f4e79; }
+.sheet .tv { color: var(--muted); }
+.sheet tr.group td:not(.rn) { background: #f2f2f2; color: #555; font-weight: 700; font-size: 10px; }
+.sheet .pos { color: #2e7d32; }
+.sheet .neg { color: var(--red); }
+.sheet tr.title td:not(.rn) { font-weight: 700; font-size: 12px; }
+.sheet tr.team td:not(.rn) { background: var(--fill-team); font-weight: 700; color: var(--green-dark); }
+.sheet tr.total td:not(.rn) { font-weight: 700; border-top: 1px solid #999; background: #f2f2f2; }
+.sheet tr.dnp td:not(.rn) { color: var(--muted); }
+.sheet tr.score td:not(.rn) { background: var(--fill-score); }
+.sheet tr.qsep td:not(.rn) { background: #f7f7f7; color: var(--green-dark); font-weight: 600; }
+.sheet td.wrap { white-space: normal; height: auto; padding-top: 2px; padding-bottom: 2px; }
+.sheet td.empty { color: var(--muted); text-align: center; height: 40px; }
+
+/* settings cells */
+.sheet select {
+  font: inherit; border: none; background: transparent; width: 100%; height: 18px; padding: 0; color: var(--ink);
+}
+.sheet input[type=checkbox] { accent-color: var(--green); margin: 0; vertical-align: middle; }
+.sheet kbd { font: inherit; border: 1px solid #d0d0d0; border-radius: 2px; padding: 0 3px; background: #fafafa; }
+.sheet thead th { padding: 0; text-overflow: clip; }
+
+/* player names in the box score open the player sheet */
+.sheet .plink, .sheet .tlink, .sheet .glink { cursor: pointer; }
+.sheet .plink:hover, .sheet .tlink:hover, .sheet .glink:hover { color: #0563c1; text-decoration: underline; }
+.sheet td.lbl { color: var(--muted); }
+.sheet a { color: #0563c1; }
+.sheet .sort { cursor: pointer; user-select: none; }
+.sheet .sort:hover { color: #0563c1; }
+/* player names inside PbP text look like spreadsheet hyperlinks */
+.sheet td.wrap .plink { color: #0563c1; text-decoration: underline; }
+/* Games sheet: winner marker and W-L record inside the team cell */
+.sheet .wmark { margin-left: 3px; font-size: 8px; color: #222; vertical-align: 1px; }
+.sheet .rec { float: right; font-weight: 400; color: var(--muted); font-size: 10px; }
+/* PbP: under one minute the clock shows seconds — red */
+.sheet td.secs { color: var(--red); }
+/* Box score: shooting percentages under the totals */
+.sheet tr.pct td:not(.rn) { font-weight: 700; background: #f2f2f2; }
+/* PbP rows: grid cells to the right of column H */
+.sheet tr.score td.pad { background: #fff; }
+
+/* live box score: cells that changed at the last refresh */
+.sheet tr td.chg.up:not(.rn) { background: #e2f0d9; color: #217346; font-weight: 700; }
+.sheet tr td.chg.down:not(.rn) { background: #fde2e1; color: #c00000; font-weight: 700; }
+.sheet tr td.chg.neu:not(.rn) { background: #fff4b8; color: #9c7a00; font-weight: 700; }
+.sheet .oncourt { color: var(--green); font-size: 8px; vertical-align: 1px; margin-right: 3px; }   /* on the floor now (live) */

@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "Spreadsheet Hoop",
+    "description": "Extension name"
+  },
+  "appDesc": {
+    "message": "NBA scores disguised as a spreadsheet: live scores, play-by-play, box scores, player stats, and badge alerts for your team.",
+    "description": "Store description, max 132 chars"
+  },
+  "openCmd": {
+    "message": "Open Spreadsheet Hoop",
+    "description": "Keyboard shortcut description"
+  }
+}
