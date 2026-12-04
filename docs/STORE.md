@@ -23,6 +23,50 @@
 - 엣지 애드온 스토어(무료)에도 같은 zip으로 등록 가능
 - 이름·설명은 `extension/_locales/{ko,en}/messages.json`에서 브라우저 언어에 맞춰 표시됨
 
+### 등록 이미지 (`docs/store/`)
+
+| 항목 | 파일 | 규격 |
+|---|---|---|
+| 스크린샷 (영어 등록 정보) | `en-1-games.png` ~ `en-5-standings.png` | 1280×800, 5장 |
+| 스크린샷 (한국어 등록 정보) | `ko-1-games.png` ~ `ko-5-standings.png` | 1280×800, 5장 |
+| 작은 프로모션 타일 | `en-promo-440x280.png` / `ko-promo-440x280.png` | 440×280 |
+| 스토어 아이콘 | `extension/icons/icon128.png` | 128×128 |
+
+### 상세 설명 (영어)
+
+```
+NBA scores, box scores and play-by-play in a popup that looks like a spreadsheet.
+
+• Games: every game of the day with records, scores and live status. Browse other days with ◀ ▶.
+• Game sheet: quarter scores, a full box score (MIN, PTS, REB, AST, FG, 3PT, FT, STL, BLK, TO, PF, TS%, +/-) and the play-by-play. During live games, the players on the floor are marked and new stats are highlighted.
+• Before tip-off: win probability, season series, team comparison, injury report and season averages for both rosters.
+• Team, player and standings sheets, opened as tabs like a workbook.
+• Favorite team: its score margin on the toolbar badge, with optional alerts for tip-off, clutch time and the final.
+• Korean and English.
+
+No account, no server and no data collection. Data comes from ESPN's public API.
+Spreadsheet Hoop is an unofficial project and is not affiliated with ESPN, the NBA or any team.
+```
+
+### 상세 설명 (한국어)
+
+```
+엑셀 시트처럼 생긴 팝업으로 보는 NBA 점수, 박스스코어, 플레이별 기록.
+
+• Games: 그날의 모든 경기를 전적, 점수, 진행 상황과 함께 보여줍니다. ◀ ▶로 다른 날짜를 볼 수 있습니다.
+• 경기 시트: 쿼터별 점수, 박스스코어(MIN, PTS, REB, AST, FG, 3PT, FT, STL, BLK, TO, PF, TS%, +/-), 플레이별 기록. 라이브 경기에서는 코트 위 선수와 방금 바뀐 기록이 표시됩니다.
+• 경기 전: 승리 확률, 시즌 맞대결, 두 팀 기록 비교, 부상자 명단, 양 팀 선수의 시즌 평균.
+• 팀·선수·순위 시트를 통합 문서처럼 탭으로 열 수 있습니다.
+• 응원 팀: 툴바 배지에 점수 차를 표시하고, 경기 시작·접전·종료 알림을 받을 수 있습니다.
+• 한국어·영어 지원.
+
+계정도, 서버도 없고 데이터를 수집하지 않습니다. 데이터는 ESPN의 공개 API에서 가져옵니다.
+Spreadsheet Hoop은 비공식 프로젝트이며 ESPN, NBA 및 각 구단과 관련이 없습니다.
+```
+
+- 카테고리: 라이프스타일 > 엔터테인먼트 (Lifestyle > Entertainment). 스토어에 스포츠 카테고리는 따로 없음
+- 개인정보 처리방침 URL(선택): https://github.com/Jojorabbit21/Spreadsheet-Hoop#data-and-disclaimer
+
 ### 단일 목적
 
 NBA 경기 점수와 기록을 스프레드시트 모양의 팝업으로 보여줌.
