@@ -85,6 +85,8 @@ main::-webkit-scrollbar { width: 10px; height: 10px; }
 main::-webkit-scrollbar-track { background: #f3f3f3; }
 main::-webkit-scrollbar-thumb { background: #c8c8c8; border: 2px solid #f3f3f3; border-radius: 5px; }
 .loading { padding: 10px; color: var(--muted); }
+.perm { padding: 24px 16px; text-align: center; color: #444; }
+.perm button { font: inherit; font-weight: 600; color: #fff; background: var(--green); border: 0; border-radius: 3px; padding: 6px 14px; cursor: pointer; }
 
 /* ── sheet tabs + status bar ── */
 /* ── top menu (fixed pages): a classic WinForms MenuStrip ── */

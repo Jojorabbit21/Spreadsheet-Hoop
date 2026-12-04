@@ -7,7 +7,7 @@
 <p align="center">
   엑셀 시트처럼 생긴 크롬 팝업으로 보는 NBA 점수, 박스스코어, 플레이별 기록.
   <br>
-  <a href="README.md">English</a>
+  <a href="https://jojorabbit21.github.io/Spreadsheet-Hoop/?lang=ko">홈페이지</a> · <a href="README.md">English</a>
 </p>
 
 <p align="center">
@@ -34,12 +34,12 @@
 
 ## 설치
 
-아직 크롬 웹스토어에는 올라가 있지 않습니다. 소스에서 설치하려면 다음 순서를 따르세요.
+크롬, 파이어폭스(140 이상), 엣지, 웨일을 지원합니다. 스토어 등록은 심사 중이며, 공개 전까지는 소스에서 설치할 수 있습니다.
 
 1. 이 저장소를 클론하거나 다운로드합니다.
-2. `chrome://extensions`(엣지는 `edge://extensions`)를 열고 **개발자 모드**를 켭니다.
-3. **압축해제된 확장 프로그램을 로드합니다**를 눌러 `extension` 폴더를 선택합니다.
-4. 툴바의 퍼즐 아이콘에서 Spreadsheet Hoop을 고정합니다.
+2. 크롬·엣지·웨일: `chrome://extensions`(`edge://extensions`, `whale://extensions`)를 열고 **개발자 모드**를 켠 뒤, **압축해제된 확장 프로그램을 로드합니다**를 눌러 `extension` 폴더를 선택합니다.
+3. 파이어폭스: `about:debugging#/runtime/this-firefox`를 열고 **임시 부가 기능 로드…**를 눌러 `extension/manifest.json`을 선택합니다(파이어폭스를 다시 시작하면 사라집니다).
+4. 툴바에 Spreadsheet Hoop을 고정합니다.
 
 ## 단축키
 

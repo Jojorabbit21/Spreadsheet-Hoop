@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spreadsheet Hoop: NBA scores in a spreadsheet</title>
+  <meta name="title-en" content="Spreadsheet Hoop: NBA scores in a spreadsheet">
+  <meta name="title-ko" content="Spreadsheet Hoop: 엑셀 시트로 보는 NBA 스코어">
+  <meta name="description" content="A browser extension for Chrome, Firefox, Edge and Whale that shows NBA scores, box scores and play-by-play in a popup that looks like a spreadsheet.">
+  <meta property="og:title" content="Spreadsheet Hoop">
+  <meta property="og:description" content="NBA scores, box scores and play-by-play in a popup that looks like a spreadsheet.">
+  <meta property="og:image" content="img/en-games.png">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="lang.js"></script>
+  <script src="stores.js" defer></script>
+</head>
+<body>
+<div class="win">
+  <div class="titlebar">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span class="name">Spreadsheet_Hoop.xlsx</span>
+    <span class="lang"><button data-set-lang="ko">한국어</button><button data-set-lang="en">English</button></span>
+  </div>
+  <nav class="menu">
+    <a href="#top" class="on">Home</a>
+    <a href="#badge"><span data-l="en">Badge</span><span data-l="ko">배지</span></a>
+    <a href="#features"><span data-l="en">Features</span><span data-l="ko">기능</span></a>
+    <a href="#screens"><span data-l="en">Screenshots</span><span data-l="ko">스크린샷</span></a>
+    <a href="#install"><span data-l="en">Install</span><span data-l="ko">설치</span></a>
+    <a href="privacy.html"><span data-l="en">Privacy</span><span data-l="ko">개인정보</span></a>
+    <a href="https://github.com/Jojorabbit21/Spreadsheet-Hoop">GitHub</a>
+  </nav>
+  <div class="fbar"><span class="nb">A1</span><span class="fx">fx</span><span class="f">=SCORES(TODAY())</span></div>
+  <div class="cols"><span></span><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span></div>
+
+  <div class="sheet"><div class="rn"></div><div class="body">
+
+    <section id="top" class="hero">
+      <div class="copy">
+        <div class="brand"><img src="img/icon.png" alt="">Spreadsheet Hoop</div>
+        <h1>
+          <span data-l="en">NBA scores that look like a spreadsheet.</span>
+          <span data-l="ko">엑셀 시트처럼 생긴 NBA 스코어.</span>
+        </h1>
+        <p class="lead">
+          <span data-l="en">Live scores, box scores and play-by-play in a browser popup styled like a workbook. Check the game in a few seconds without leaving your tab.</span>
+          <span data-l="ko">실시간 점수, 박스스코어, 플레이별 기록을 통합 문서처럼 생긴 브라우저 팝업으로 봅니다. 탭을 옮기지 않고 몇 초 만에 경기를 확인하세요.</span>
+        </p>
+        <div class="browsers">
+          <a href="#install-chrome" title="Chrome"><img src="img/chrome.png" alt="Chrome"></a>
+          <a href="#install-firefox" title="Firefox"><img src="img/firefox.png" alt="Firefox"></a>
+          <a href="#install-edge" title="Edge"><img src="img/edge.png" alt="Edge"></a>
+          <a href="#install-whale" title="Whale"><img src="img/whale.png" alt="Whale"></a>
+          <span class="bl"><span data-l="en">Chrome · Firefox · Edge · Whale</span><span data-l="ko">크롬 · 파이어폭스 · 엣지 · 웨일 지원</span></span>
+        </div>
+        <div class="btns">
+          <a class="btn primary" id="cta" href="#install"><img id="cta-icon" src="img/chrome.png" alt=""><span id="cta-label"><span data-l="en">Add to Chrome</span><span data-l="ko">크롬에 추가</span></span></a>
+          <a class="btn ghost" href="https://github.com/Jojorabbit21/Spreadsheet-Hoop"><span data-l="en">View on GitHub</span><span data-l="ko">GitHub에서 보기</span></a>
+        </div>
+        <p class="note cta-note" id="cta-note"></p>
+        <p class="note">
+          <span data-l="en">Free and open source (MIT). No account, no server, no data collection.</span>
+          <span data-l="ko">무료 오픈소스(MIT). 계정도, 서버도 없고 데이터를 수집하지 않습니다.</span>
+        </p>
+      </div>
+      <div class="pop">
+        <img data-l="en" src="img/en-games.png" alt="Games sheet">
+        <img data-l="ko" src="img/ko-games.png" alt="Games 시트">
+      </div>
+    </section>
+
+    <section id="badge" class="paper">
+      <div class="badge-hero">
+        <div class="copy">
+          <h2><span data-l="en">Your team, on the toolbar</span><span data-l="ko">응원 팀을 툴바에서</span></h2>
+          <p class="sub">
+            <span data-l="en">Pick a favorite team in Settings. It is pinned to the top of Games, and the extension icon shows its margin while the game is on. Hover the icon for the score and clock, without opening anything.</span>
+            <span data-l="ko">Settings에서 응원 팀을 고르면 Games 맨 위에 고정되고, 경기 중에는 확장 아이콘에 점수 차가 표시됩니다. 아이콘에 마우스를 올리면 팝업을 열지 않고도 점수와 남은 시간을 볼 수 있습니다.</span>
+          </p>
+          <ul class="alerts">
+            <li><span class="ab">🔔</span><span data-l="en"><b>Tip-off</b> when the game starts</span><span data-l="ko"><b>경기 시작</b> 알림</span></li>
+            <li><span class="ab">🔔</span><span data-l="en"><b>Clutch time</b>: last 2 minutes, within 5 points</span><span data-l="ko"><b>접전</b> 알림: 4쿼터 2분 이내, 5점 차 이내</span></li>
+            <li><span class="ab">🔔</span><span data-l="en"><b>Final</b> with the result</span><span data-l="ko"><b>경기 종료</b> 알림과 결과</span></li>
+          </ul>
+        </div>
+        <div class="toolbar-mock" aria-hidden="true">
+          <div class="tb">
+            <span class="omni">espn.com/nba</span>
+            <span class="ext"><img src="img/icon.png" alt=""><b class="bdg up">+6</b></span>
+          </div>
+          <div class="tip">MIA 104 – 98 WSH · 4Q 02:31</div>
+        </div>
+      </div>
+
+      <table class="xl badges">
+        <thead><tr>
+          <th><span data-l="en">Badge</span><span data-l="ko">배지</span></th>
+          <th><span data-l="en">When</span><span data-l="ko">상태</span></th>
+          <th><span data-l="en">Tooltip</span><span data-l="ko">툴팁</span></th>
+        </tr></thead>
+        <tbody>
+          <tr><td><span class="ext"><img src="img/icon.png" alt=""><b class="bdg up">+6</b></span></td>
+            <td><span data-l="en">Live, your team is <b>ahead</b> by 6</span><span data-l="ko">경기 중, 응원 팀이 6점 <b>앞섬</b></span></td>
+            <td class="mono">MIA 104 – 98 WSH · 4Q 02:31</td></tr>
+          <tr><td><span class="ext"><img src="img/icon.png" alt=""><b class="bdg down">-4</b></span></td>
+            <td><span data-l="en">Live, your team is <b>behind</b> by 4</span><span data-l="ko">경기 중, 응원 팀이 4점 <b>뒤짐</b></span></td>
+            <td class="mono">MIA 88 – 92 WSH · 3Q 05:12</td></tr>
+          <tr><td><span class="ext"><img src="img/icon.png" alt=""><b class="bdg even">T</b></span></td>
+            <td><span data-l="en">Live, <b>tied</b></span><span data-l="ko">경기 중, <b>동점</b></span></td>
+            <td class="mono">MIA 57 – 57 WSH · Half</td></tr>
+          <tr><td><span class="ext"><img src="img/icon.png" alt=""><b class="bdg up">W</b></span></td>
+            <td><span data-l="en">Final, your team <b>won</b></span><span data-l="ko">경기 종료, <b>승리</b></span></td>
+            <td class="mono">MIA 112 – 105 WSH · <span data-l="en">Final</span><span data-l="ko">종료</span></td></tr>
+          <tr><td><span class="ext"><img src="img/icon.png" alt=""><b class="bdg down">L</b></span></td>
+            <td><span data-l="en">Final, your team <b>lost</b></span><span data-l="ko">경기 종료, <b>패배</b></span></td>
+            <td class="mono">MIA 99 – 108 WSH · <span data-l="en">Final</span><span data-l="ko">종료</span></td></tr>
+          <tr><td><span class="ext"><img src="img/icon.png" alt=""></span></td>
+            <td><span data-l="en">Game later today: no badge</span><span data-l="ko">오늘 경기 전: 배지 없음</span></td>
+            <td class="mono">WSH @ MIA · <span data-l="en">7:30 PM</span><span data-l="ko">오전 9:30</span></td></tr>
+          <tr><td><span class="ext"><img src="img/icon.png" alt=""><b class="bdg down">3</b></span></td>
+            <td><span data-l="en">No favorite team: the number of <b>live games</b></span><span data-l="ko">응원 팀 없음: <b>진행 중인 경기 수</b></span></td>
+            <td class="mono"><span data-l="en">one line per live game</span><span data-l="ko">진행 중인 경기를 한 줄씩</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="features" class="paper">
+      <h2><span data-l="en">Features</span><span data-l="ko">기능</span></h2>
+      <p class="sub"><span data-l="en">Every sheet you open becomes a tab at the bottom, like a workbook.</span><span data-l="ko">연 시트는 통합 문서처럼 아래쪽 탭으로 쌓입니다.</span></p>
+      <table class="xl">
+        <thead><tr><th><span data-l="en">Sheet</span><span data-l="ko">시트</span></th><th><span data-l="en">What it shows</span><span data-l="ko">내용</span></th></tr></thead>
+        <tbody>
+          <tr><td>Games</td><td>
+            <span data-l="en">Every game of the day with records, scores and live status. Browse other days with ◀ ▶.</span>
+            <span data-l="ko">그날의 모든 경기를 전적, 점수, 진행 상황과 함께 보여줍니다. ◀ ▶로 다른 날짜를 볼 수 있습니다.</span></td></tr>
+          <tr><td><span data-l="en">Box score</span><span data-l="ko">박스스코어</span></td><td>
+            <span data-l="en">Quarter scores and a full box score split into starters and bench: MIN, PTS, REB, AST, FG, 3PT, FT, STL, BLK, TO, PF, TS% and +/-.</span>
+            <span data-l="ko">쿼터별 점수와 선발·벤치로 나눈 박스스코어: MIN, PTS, REB, AST, FG, 3PT, FT, STL, BLK, TO, PF, TS%, +/-.</span></td></tr>
+          <tr><td><span data-l="en">Live</span><span data-l="ko">라이브</span></td><td>
+            <span data-l="en">The five players on the floor are marked with ●, and every stat that changed since the last refresh lights up: green for good, red for bad, yellow for neutral.</span>
+            <span data-l="ko">코트 위 다섯 명에 ●가 붙고, 직전 새로고침 이후 바뀐 기록이 색으로 표시됩니다. 좋은 변화는 초록, 나쁜 변화는 빨강, 중립은 노랑입니다.</span></td></tr>
+          <tr><td>Play-by-Play</td><td>
+            <span data-l="en">Every play, filterable to scoring plays or one quarter and sortable either way. Substitutions show as IN / OUT and can be hidden.</span>
+            <span data-l="ko">모든 플레이를 득점만, 쿼터별로 거르고 정렬할 수 있습니다. 교체는 IN / OUT으로 표시되고 숨길 수 있습니다.</span></td></tr>
+          <tr><td><span data-l="en">Pre-game</span><span data-l="ko">경기 전</span></td><td>
+            <span data-l="en">Win probability, season series, a side-by-side team comparison, team leaders, the injury report and both rosters with season averages.</span>
+            <span data-l="ko">승리 확률, 시즌 맞대결, 두 팀 기록 비교, 팀 리더, 부상자 명단, 양 팀 선수의 시즌 평균을 보여줍니다.</span></td></tr>
+          <tr><td><span data-l="en">Team · Player</span><span data-l="ko">팀 · 선수</span></td><td>
+            <span data-l="en">Record, splits, streak, schedule and a sortable roster with injury status. Player profiles with season, playoff and career averages.</span>
+            <span data-l="ko">성적, 홈/원정, 연승·연패, 일정, 부상 상태가 포함된 로스터. 선수 프로필과 시즌·플레이오프·통산 평균.</span></td></tr>
+          <tr><td>Standings</td><td>
+            <span data-l="en">Both conferences with W-L, PCT, GB, last 10, streak and home/road records.</span>
+            <span data-l="ko">동·서부 순위를 승패, 승률, 승차, 최근 10경기, 연속, 홈·원정 성적과 함께 보여줍니다.</span></td></tr>
+          <tr><td><span data-l="en">Favorite team</span><span data-l="ko">응원 팀</span></td><td>
+            <span data-l="en">Pinned to the top, its margin on the toolbar badge, and optional alerts for tip-off, clutch time and the final.</span>
+            <span data-l="ko">맨 위에 고정되고 툴바 배지에 점수 차가 표시됩니다. 경기 시작, 접전, 종료 알림을 켤 수 있습니다.</span></td></tr>
+          <tr><td><span data-l="en">Shortcuts</span><span data-l="ko">단축키</span></td><td>
+            <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> <span data-l="en">open</span><span data-l="ko">열기</span> ·
+            <kbd>←</kbd> <kbd>→</kbd> <span data-l="en">day</span><span data-l="ko">날짜</span> ·
+            <kbd>T</kbd> <span data-l="en">today</span><span data-l="ko">오늘</span> ·
+            <kbd>R</kbd> <span data-l="en">refresh</span><span data-l="ko">새로고침</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="screens">
+      <h2><span data-l="en">Screenshots</span><span data-l="ko">스크린샷</span></h2>
+      <p class="sub"><span data-l="en">The real popup, 360 × 480.</span><span data-l="ko">실제 팝업 화면(360 × 480)입니다.</span></p>
+      <div class="shots" data-l="en">
+        <figure><img src="img/en-box.png" alt="" loading="lazy"><figcaption>Box score</figcaption></figure>
+        <figure><img src="img/en-pbp.png" alt="" loading="lazy"><figcaption>Play-by-play</figcaption></figure>
+        <figure><img src="img/en-pre.png" alt="" loading="lazy"><figcaption>Before tip-off</figcaption></figure>
+        <figure><img src="img/en-standings.png" alt="" loading="lazy"><figcaption>Standings</figcaption></figure>
+      </div>
+      <div class="shots" data-l="ko">
+        <figure><img src="img/ko-box.png" alt="" loading="lazy"><figcaption>박스스코어</figcaption></figure>
+        <figure><img src="img/ko-pbp.png" alt="" loading="lazy"><figcaption>플레이별 기록</figcaption></figure>
+        <figure><img src="img/ko-pre.png" alt="" loading="lazy"><figcaption>경기 전 프리뷰</figcaption></figure>
+        <figure><img src="img/ko-standings.png" alt="" loading="lazy"><figcaption>순위</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="install" class="paper">
+      <h2><span data-l="en">Install</span><span data-l="ko">설치</span></h2>
+      <p class="sub">
+        <span data-l="en">Pick your browser. Store listings are under review; until they go live, you can install from source.</span>
+        <span data-l="ko">사용하는 브라우저를 고르세요. 스토어 등록은 심사 중이며, 공개 전까지는 소스에서 직접 설치할 수 있습니다.</span>
+      </p>
+      <div class="accordion">
+        <details class="acc" id="install-chrome" data-browser="chrome" name="install">
+          <summary>
+            <img src="img/chrome.png" alt=""><b>Chrome</b>
+            <span class="state"></span><span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="acc-body">
+            <div class="acc-store">
+              <a class="btn primary store" data-store="chrome"><img src="img/chrome.png" alt=""><span data-l="en">Chrome Web Store</span><span data-l="ko">Chrome 웹 스토어</span></a>
+            </div>
+            <div class="acc-src">
+              <h3><span data-l="en">Install from source</span><span data-l="ko">소스에서 설치</span></h3>
+              <ol class="steps" data-l="en"><li>Download the <a class="src" href="#">source zip</a> and unzip it.</li><li>Open <code>chrome://extensions</code> and turn on <b>Developer mode</b>.</li><li>Click <b>Load unpacked</b> and choose the <code>extension</code> folder.</li></ol>
+              <ol class="steps" data-l="ko"><li><a class="src" href="#">소스 zip</a>을 내려받아 압축을 풉니다.</li><li><code>chrome://extensions</code>를 열고 <b>개발자 모드</b>를 켭니다.</li><li><b>압축해제된 확장 프로그램을 로드합니다</b>를 눌러 <code>extension</code> 폴더를 고릅니다.</li></ol>
+            </div>
+          </div>
+        </details>
+        <details class="acc" id="install-firefox" data-browser="firefox" name="install">
+          <summary>
+            <img src="img/firefox.png" alt=""><b>Firefox</b><span class="req"><span data-l="en">140+</span><span data-l="ko">140 이상</span></span>
+            <span class="state"></span><span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="acc-body">
+            <div class="acc-store">
+              <a class="btn primary store" data-store="firefox"><img src="img/firefox.png" alt=""><span data-l="en">Firefox Add-ons</span><span data-l="ko">Firefox 부가 기능</span></a>
+            </div>
+            <div class="acc-src">
+              <h3><span data-l="en">Install from source</span><span data-l="ko">소스에서 설치</span></h3>
+              <ol class="steps" data-l="en"><li>Download the <a class="src" href="#">source zip</a> and unzip it.</li><li>Open <code>about:debugging#/runtime/this-firefox</code>.</li><li>Click <b>Load Temporary Add-on…</b> and choose <code>extension/manifest.json</code>. It stays until Firefox restarts.</li></ol>
+              <ol class="steps" data-l="ko"><li><a class="src" href="#">소스 zip</a>을 내려받아 압축을 풉니다.</li><li><code>about:debugging#/runtime/this-firefox</code>를 엽니다.</li><li><b>임시 부가 기능 로드…</b>를 눌러 <code>extension/manifest.json</code>을 고릅니다. 파이어폭스를 다시 시작하면 사라집니다.</li></ol>
+            </div>
+          </div>
+        </details>
+        <details class="acc" id="install-edge" data-browser="edge" name="install">
+          <summary>
+            <img src="img/edge.png" alt=""><b>Edge</b>
+            <span class="state"></span><span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="acc-body">
+            <div class="acc-store">
+              <a class="btn primary store" data-store="edge"><img src="img/edge.png" alt=""><span data-l="en">Edge Add-ons</span><span data-l="ko">Edge 추가 기능</span></a>
+            <a class="alt store-alt" data-store="chrome"><span data-l="en">or get it from the Chrome Web Store</span><span data-l="ko">또는 Chrome 웹 스토어에서 설치</span></a>
+            </div>
+            <div class="acc-src">
+              <h3><span data-l="en">Install from source</span><span data-l="ko">소스에서 설치</span></h3>
+              <ol class="steps" data-l="en"><li>Download the <a class="src" href="#">source zip</a> and unzip it.</li><li>Open <code>edge://extensions</code> and turn on <b>Developer mode</b>.</li><li>Click <b>Load unpacked</b> and choose the <code>extension</code> folder.</li></ol>
+              <ol class="steps" data-l="ko"><li><a class="src" href="#">소스 zip</a>을 내려받아 압축을 풉니다.</li><li><code>edge://extensions</code>를 열고 <b>개발자 모드</b>를 켭니다.</li><li><b>압축 풀린 항목 로드</b>를 눌러 <code>extension</code> 폴더를 고릅니다.</li></ol>
+            </div>
+          </div>
+        </details>
+        <details class="acc" id="install-whale" data-browser="whale" name="install">
+          <summary>
+            <img src="img/whale.png" alt=""><b>Whale</b>
+            <span class="state"></span><span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="acc-body">
+            <div class="acc-store">
+              <a class="btn primary store" data-store="whale"><img src="img/whale.png" alt=""><span data-l="en">Whale Store</span><span data-l="ko">웨일 스토어</span></a>
+            <a class="alt store-alt" data-store="chrome"><span data-l="en">or get it from the Chrome Web Store</span><span data-l="ko">또는 Chrome 웹 스토어에서 설치</span></a>
+            </div>
+            <div class="acc-src">
+              <h3><span data-l="en">Install from source</span><span data-l="ko">소스에서 설치</span></h3>
+              <ol class="steps" data-l="en"><li>Download the <a class="src" href="#">source zip</a> and unzip it.</li><li>Open <code>whale://extensions</code> and turn on <b>Developer mode</b>.</li><li>Click <b>Load unpacked</b> and choose the <code>extension</code> folder.</li></ol>
+              <ol class="steps" data-l="ko"><li><a class="src" href="#">소스 zip</a>을 내려받아 압축을 풉니다.</li><li><code>whale://extensions</code>를 열고 <b>개발자 모드</b>를 켭니다.</li><li><b>압축해제된 확장 프로그램을 로드합니다</b>를 눌러 <code>extension</code> 폴더를 고릅니다.</li></ol>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+  </div></div>
+
+  <p class="disc">
+    <span data-l="en">Data comes from ESPN's public API and can change without notice. Spreadsheet Hoop is an unofficial project and is not affiliated with, endorsed by or sponsored by ESPN, the NBA or any of its teams.</span>
+    <span data-l="ko">데이터는 ESPN의 공개 API에서 가져오며 예고 없이 바뀔 수 있습니다. Spreadsheet Hoop은 비공식 프로젝트이며 ESPN, NBA 및 각 구단과 제휴하거나 승인·후원을 받지 않았습니다.</span>
+  </p>
+  <div class="tabs"><a href="index.html" class="on">Home</a><a href="privacy.html"><span data-l="en">Privacy</span><span data-l="ko">개인정보</span></a></div>
+  <div class="status">
+    <span><span data-l="en">Ready</span><span data-l="ko">준비</span></span>
+    <span class="r">Spreadsheet Hoop · <a href="https://github.com/Jojorabbit21/Spreadsheet-Hoop/blob/main/LICENSE">MIT</a> © 2026 Jor</span>
+  </div>
+</div>
+</body>
+</html>

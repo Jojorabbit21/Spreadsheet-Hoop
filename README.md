@@ -7,7 +7,7 @@
 <p align="center">
   NBA scores, box scores and play-by-play in a Chrome popup that looks like a spreadsheet.
   <br>
-  <a href="README.ko.md">한국어</a>
+  <a href="https://jojorabbit21.github.io/Spreadsheet-Hoop/">Website</a> · <a href="README.ko.md">한국어</a>
 </p>
 
 <p align="center">
@@ -34,12 +34,12 @@ Everything runs in the browser: no server, no account and no data collection.
 
 ## Install
 
-The extension is not on the Chrome Web Store yet. To install it from source:
+Spreadsheet Hoop supports Chrome, Firefox (140+), Edge and Whale. The store listings are under review; until they go live, install it from source:
 
 1. Clone or download this repository.
-2. Open `chrome://extensions` (Edge: `edge://extensions`) and turn on **Developer mode**.
-3. Click **Load unpacked** and choose the `extension` folder.
-4. Pin Spreadsheet Hoop from the puzzle icon in the toolbar.
+2. Chrome, Edge or Whale: open `chrome://extensions` (`edge://extensions`, `whale://extensions`), turn on **Developer mode**, click **Load unpacked** and choose the `extension` folder.
+3. Firefox: open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and choose `extension/manifest.json` (it stays until Firefox restarts).
+4. Pin Spreadsheet Hoop to the toolbar.
 
 ## Keyboard shortcuts
 

@@ -1156,10 +1156,24 @@ function applyLang() {
   $("about").textContent = `${L("app")} ${version} · © 2026 Jor`;
 }
 
+// Firefox lets people turn off an extension's site access; without ESPN there is nothing to show,
+// so ask for it back (the request has to come from a click).
+const ORIGINS = chrome.runtime?.getManifest?.().host_permissions || [];
+async function hasAccess() {
+  try { return !chrome.permissions || await chrome.permissions.contains({ origins: ORIGINS }); } catch { return true; }
+}
+function askAccess() {
+  $("view").innerHTML = `<div class="perm"><p>${esc(L("permNeeded"))}</p><button id="grant">${esc(L("permGrant"))}</button></div>`;
+  $("grant").addEventListener("click", async () => {
+    if (await chrome.permissions.request({ origins: ORIGINS }).catch(() => false)) location.reload();
+  });
+}
+
 (async function init() {
   state.settings = await getSettings();
   setLang(state.settings.lang);
   applyLang();
+  if (!(await hasAccess())) return askAccess();
   const { scoreboard } = await chrome.storage.session.get("scoreboard").catch(() => ({}));
   if (scoreboard?.games) {
     state.games = scoreboard.games;

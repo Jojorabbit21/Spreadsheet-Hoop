@@ -12,7 +12,7 @@ const STR = {
     scoringOnly: "득점만", scoringTitle: "득점 플레이만", hideSubs: "교체 숨김", hideSubsTitle: "교체 기록 숨기기", quarter: "쿼터",
     // common
     team: "팀", score: "점수", status: "상태", player: "선수", total: "합계", final: "종료", timeout: "Timeout",
-    loading: "불러오는 중…", loadFailed: "불러오지 못함", noGames: "경기 없음", noPlays: "기록 없음",
+    loading: "불러오는 중…", permNeeded: "ESPN에서 점수를 가져오려면 데이터 접근 권한이 필요합니다.", permGrant: "접근 허용", loadFailed: "불러오지 못함", noGames: "경기 없음", noPlays: "기록 없음",
     sort: "정렬", sortToggle: "정렬 바꾸기", time: "시간", play: "플레이",
     starters: "선발", bench: "벤치", onCourt: "코트 위",
     all: "전체", quarterN: (p) => `${p}쿼터`, scoringArg: "득점",
@@ -55,7 +55,7 @@ const STR = {
     prevDay: "Previous day (←)", nextDay: "Next day (→)", today: "Today", todayKey: "Today (T)", refreshKey: "Refresh (R)",
     scoringOnly: "Scoring only", scoringTitle: "Scoring plays only", hideSubs: "No subs", hideSubsTitle: "Hide substitutions", quarter: "Quarter",
     team: "Team", score: "Score", status: "Status", player: "Player", total: "Total", final: "Final", timeout: "Timeout",
-    loading: "Loading…", loadFailed: "Failed to load", noGames: "No games", noPlays: "No plays",
+    loading: "Loading…", permNeeded: "Spreadsheet Hoop needs access to ESPN to load scores.", permGrant: "Allow access", loadFailed: "Failed to load", noGames: "No games", noPlays: "No plays",
     sort: "Sort", sortToggle: "Toggle order", time: "Time", play: "Play",
     starters: "Starters", bench: "Bench", onCourt: "On the floor",
     all: "All", quarterN: (p) => `Q${p}`, scoringArg: "Scoring",

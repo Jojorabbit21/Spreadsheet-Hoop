@@ -17,10 +17,21 @@
 `release/spreadsheet-hoop-<버전>.zip`이 만들어집니다 (버전은 `extension/manifest.json`에서 읽음).
 `preview.html`(개발용 미리보기)은 zip에 넣지 않습니다.
 
+## 다른 브라우저 스토어
+
+같은 zip 하나로 모든 스토어에 올릴 수 있습니다. 매니페스트에 크롬용 `background.service_worker`와 파이어폭스용 `background.scripts`, `browser_specific_settings.gecko`가 함께 들어 있습니다.
+
+| 브라우저 | 스토어 | 비용 | 메모 |
+|---|---|---|---|
+| 파이어폭스 | https://addons.mozilla.org/developers/ | 무료 | 최소 버전 140. 데이터 수집 항목은 매니페스트에 `none`으로 선언되어 있음. 제출 전 `npx web-ext lint --source-dir extension`으로 확인 |
+| 엣지 | https://partner.microsoft.com/dashboard/microsoftedge/overview | 무료 | 크롬 웹스토어 등록 문구·이미지를 그대로 사용 |
+| 웨일 | https://store.whale.naver.com/ (개발자 센터) | 무료 | 웨일은 크롬 웹스토어 확장도 설치할 수 있음 |
+
+스토어가 공개되면 `site/stores.js`의 `STORES`에 각 주소를 넣으면 홈페이지 버튼이 켜집니다.
+
 ## Chrome 웹 스토어 등록
 
 - 개발자 등록비 $5 (1회), 심사 보통 1~3일
-- 엣지 애드온 스토어(무료)에도 같은 zip으로 등록 가능
 - 이름·설명은 `extension/_locales/{ko,en}/messages.json`에서 브라우저 언어에 맞춰 표시됨
 
 ### 등록 이미지 (`docs/store/`)
@@ -65,7 +76,8 @@ Spreadsheet Hoop은 비공식 프로젝트이며 ESPN, NBA 및 각 구단과 관
 ```
 
 - 카테고리: 라이프스타일 > 엔터테인먼트 (Lifestyle > Entertainment). 스토어에 스포츠 카테고리는 따로 없음
-- 개인정보 처리방침 URL(선택): https://github.com/Jojorabbit21/Spreadsheet-Hoop#data-and-disclaimer
+- 홈페이지 URL: https://jojorabbit21.github.io/Spreadsheet-Hoop/
+- 개인정보 처리방침 URL: https://jojorabbit21.github.io/Spreadsheet-Hoop/privacy.html
 
 ### 단일 목적
 

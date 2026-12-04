@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy · Spreadsheet Hoop</title>
+  <meta name="title-en" content="Privacy Policy · Spreadsheet Hoop">
+  <meta name="title-ko" content="개인정보처리방침 · Spreadsheet Hoop">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="lang.js"></script>
+</head>
+<body>
+<div class="win">
+  <div class="titlebar">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span class="name">Spreadsheet_Hoop.xlsx</span>
+    <span class="lang"><button data-set-lang="ko">한국어</button><button data-set-lang="en">English</button></span>
+  </div>
+  <nav class="menu">
+    <a href="index.html">Home</a>
+    <a href="privacy.html" class="on"><span data-l="en">Privacy</span><span data-l="ko">개인정보</span></a>
+    <a href="https://github.com/Jojorabbit21/Spreadsheet-Hoop">GitHub</a>
+  </nav>
+  <div class="fbar"><span class="nb">A1</span><span class="fx">fx</span><span class="f">=COUNT(PersonalData)  → 0</span></div>
+  <div class="cols"><span></span><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span></div>
+
+  <div class="sheet"><div class="rn"></div><div class="body">
+    <section class="paper">
+      <div class="doc" data-l="en">
+        <h1>Privacy Policy</h1>
+        <p>Last updated: December 4, 2026</p>
+        <p>Spreadsheet Hoop is a browser extension that shows NBA scores and stats. It does not collect, store, sell or share any personal data.</p>
+
+        <h2>What the extension stores</h2>
+        <p>Your settings (language, favorite team and alert preferences) are saved with Chrome's built-in storage in your own browser, and synced through your Chrome account if you have Chrome sync turned on. The last loaded scores are cached in the browser so the popup opens quickly. None of this is sent to the developer or to anyone else.</p>
+
+        <h2>Network requests</h2>
+        <p>To show scores and stats, the extension sends read-only requests to ESPN's public sports data endpoints:</p>
+        <ul>
+          <li><code>site.api.espn.com</code>: scores, box scores, play-by-play, standings, team schedules and rosters</li>
+          <li><code>site.web.api.espn.com</code>: player profiles and stats</li>
+          <li><code>sports.core.api.espn.com</code>: player season averages for the pre-game sheet</li>
+        </ul>
+        <p>These requests contain only what is needed to look up the data, such as a date, a game ID or a team ID. They contain no personal information. ESPN may receive standard request information such as your IP address, as with any website; see ESPN's own privacy policy for how they handle it.</p>
+
+        <h2>Permissions</h2>
+        <ul>
+          <li><b>storage</b>: saves your settings and the score cache.</li>
+          <li><b>alarms</b>: refreshes your favorite team's live score every 30 seconds during a game for the toolbar badge.</li>
+          <li><b>notifications</b>: shows the optional tip-off, clutch-time and final alerts you turn on in Settings.</li>
+        </ul>
+        <p>The extension does not read or change the pages you visit, does not use analytics or advertising, and does not load remote code.</p>
+
+        <h2>Changes and contact</h2>
+        <p>If this policy changes, the new version will be posted on this page. Questions can be sent through <a href="https://github.com/Jojorabbit21/Spreadsheet-Hoop/issues">GitHub Issues</a>.</p>
+      </div>
+
+      <div class="doc" data-l="ko">
+        <h1>개인정보처리방침</h1>
+        <p>최종 수정일: 2026년 12월 4일</p>
+        <p>Spreadsheet Hoop은 NBA 점수와 기록을 보여주는 브라우저 확장 프로그램입니다. 어떠한 개인정보도 수집, 저장, 판매, 공유하지 않습니다.</p>
+
+        <h2>확장 프로그램이 저장하는 것</h2>
+        <p>설정(언어, 응원 팀, 알림 설정)은 크롬의 기본 저장소를 통해 사용자의 브라우저에 저장되며, 크롬 동기화를 켠 경우 사용자의 크롬 계정으로 동기화됩니다. 팝업을 빠르게 열기 위해 마지막으로 불러온 점수를 브라우저에 임시로 저장합니다. 이 정보는 개발자나 다른 누구에게도 전송되지 않습니다.</p>
+
+        <h2>네트워크 요청</h2>
+        <p>점수와 기록을 보여주기 위해 ESPN의 공개 스포츠 데이터 주소에 읽기 전용 요청을 보냅니다.</p>
+        <ul>
+          <li><code>site.api.espn.com</code>: 점수, 박스스코어, 플레이별 기록, 순위, 팀 일정과 로스터</li>
+          <li><code>site.web.api.espn.com</code>: 선수 프로필과 기록</li>
+          <li><code>sports.core.api.espn.com</code>: 경기 전 시트의 선수별 시즌 평균</li>
+        </ul>
+        <p>요청에는 날짜, 경기 ID, 팀 ID처럼 데이터를 찾는 데 필요한 값만 들어가며 개인정보는 포함되지 않습니다. 다른 웹사이트와 마찬가지로 ESPN은 IP 주소 같은 일반적인 요청 정보를 받을 수 있으며, 그 처리는 ESPN의 개인정보처리방침을 따릅니다.</p>
+
+        <h2>권한</h2>
+        <ul>
+          <li><b>storage</b>: 설정과 점수 임시 저장</li>
+          <li><b>alarms</b>: 경기 중 30초마다 응원 팀 점수를 갱신해 툴바 배지에 표시</li>
+          <li><b>notifications</b>: Settings에서 켠 경기 시작·접전·종료 알림 표시</li>
+        </ul>
+        <p>방문하는 웹페이지를 읽거나 바꾸지 않으며, 분석 도구나 광고를 쓰지 않고, 원격 코드를 불러오지 않습니다.</p>
+
+        <h2>변경 및 문의</h2>
+        <p>이 방침이 바뀌면 이 페이지에 새 내용을 게시합니다. 문의는 <a href="https://github.com/Jojorabbit21/Spreadsheet-Hoop/issues">GitHub Issues</a>로 보내주세요.</p>
+      </div>
+    </section>
+  </div></div>
+
+  <div class="tabs"><a href="index.html">Home</a><a href="privacy.html" class="on"><span data-l="en">Privacy</span><span data-l="ko">개인정보</span></a></div>
+  <div class="status">
+    <span><span data-l="en">Ready</span><span data-l="ko">준비</span></span>
+    <span class="r">Spreadsheet Hoop · <a href="https://github.com/Jojorabbit21/Spreadsheet-Hoop/blob/main/LICENSE">MIT</a> © 2026 Jor</span>
+  </div>
+</div>
+</body>
+</html>
