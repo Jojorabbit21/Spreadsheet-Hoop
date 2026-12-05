@@ -1,7 +1,7 @@
 // Store links. Chrome, Edge and Whale all install from the Chrome Web Store; Firefox needs its own
 // listing (AMO), which comes later. Fill each in when it goes live.
 const STORES = {
-  chrome: "",    // Chrome Web Store item URL
+  chrome: "https://chromewebstore.google.com/detail/jcidipbpgdolodpblhajmiblfailmcdh",
   firefox: "",   // addons.mozilla.org URL, once listed
 };
 const STORE_FOR = { chrome: "chrome", edge: "chrome", whale: "chrome", firefox: "firefox" };

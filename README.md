@@ -34,7 +34,9 @@ Everything runs in the browser: no server, no account and no data collection.
 
 ## Install
 
-Spreadsheet Hoop works in Chrome, Edge, Whale and Firefox (140+). Chrome, Edge and Whale will install it from the Chrome Web Store (under review); a Firefox listing is coming later. Until then, install it from source:
+**[Add to Chrome from the Chrome Web Store](https://chromewebstore.google.com/detail/jcidipbpgdolodpblhajmiblfailmcdh)**. Edge, Whale and other Chromium browsers install it from the same page (in Edge, click **Allow extensions from other stores** the first time).
+
+The extension also runs in Firefox 140+, but there is no Firefox listing yet. To install from source instead:
 
 1. Clone or download this repository.
 2. Chrome, Edge or Whale: open `chrome://extensions` (`edge://extensions`, `whale://extensions`), turn on **Developer mode**, click **Load unpacked** and choose the `extension` folder.
